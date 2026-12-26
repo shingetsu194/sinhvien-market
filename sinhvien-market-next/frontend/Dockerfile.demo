@@ -1,15 +1,18 @@
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+# NEXT_PUBLIC_* values and the /api rewrite target are fixed at build time.
+ARG NEXT_PUBLIC_USE_MOCK=false
 ARG NEXT_PUBLIC_API_URL=/api
 ARG PHP_BACKEND_URL=http://php
+ENV NEXT_PUBLIC_USE_MOCK=${NEXT_PUBLIC_USE_MOCK}
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 ENV PHP_BACKEND_URL=${PHP_BACKEND_URL}
 RUN npm run build
 
-FROM node:22-alpine AS runtime
+FROM node:24-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app ./

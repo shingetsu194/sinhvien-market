@@ -8,3 +8,6 @@ vendor
 **/.env.local
 storage/logs
 public/uploads
+sinhvien-market-next
+mobile
+tests
