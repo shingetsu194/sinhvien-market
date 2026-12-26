@@ -33,6 +33,14 @@ class Mailer
             $body = $arg3;
         }
 
+        // Gửi qua HTTPS (Google Apps Script) khi có MAIL_HTTP_URL + MAIL_HTTP_SECRET.
+        // Dùng trên Railway: nền tảng chặn kết nối SMTP ra ngoài (cổng 587/465 bị timeout).
+        $httpUrl = self::env('MAIL_HTTP_URL');
+        $httpSecret = self::env('MAIL_HTTP_SECRET');
+        if ($httpUrl !== '' && $httpSecret !== '') {
+            return self::sendViaHttp($httpUrl, $httpSecret, $to, $subject, $body);
+        }
+
         $mail = new PHPMailer(true);
 
         // Nạp cấu hình từ .env
@@ -97,6 +105,49 @@ class Mailer
             error_log("Mail error: {$mail->ErrorInfo}");
             return false;
         }
+    }
+
+    private static function env(string $key): string
+    {
+        $value = $_ENV[$key] ?? getenv($key);
+        return is_string($value) ? trim($value) : '';
+    }
+
+    /**
+     * POST thư dạng JSON tới ứng dụng web Google Apps Script (xem docs/huong-dan/GUI_MAIL_APPS_SCRIPT.md).
+     * Script kiểm tra mã bí mật rồi gửi bằng MailApp từ tài khoản Gmail đã triển khai nó,
+     * trả về {"ok":true} khi gửi được. Apps Script trả 302 sang googleusercontent.com nên phải theo chuyển hướng.
+     */
+    private static function sendViaHttp(string $url, string $secret, string $to, string $subject, string $body): bool
+    {
+        if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !preg_match('#^https://script\.google\.com/#', $url)) {
+            error_log('Mail not sent: invalid recipient or MAIL_HTTP_URL.');
+            return false;
+        }
+        $payload = json_encode(['secret' => $secret, 'to' => $to, 'subject' => $subject, 'html' => $body], JSON_UNESCAPED_UNICODE);
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 3,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT => 25,
+        ]);
+        $response = curl_exec($ch);
+        $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $curlError = curl_error($ch);
+
+        $json = is_string($response) ? json_decode($response, true) : null;
+        if ($status === 200 && is_array($json) && ($json['ok'] ?? false) === true) {
+            return true;
+        }
+        // Không ghi URL hay mã bí mật vào log.
+        $reason = is_array($json) ? (string)($json['error'] ?? 'unknown') : ($curlError !== '' ? $curlError : 'non-JSON response');
+        error_log("Mail error (HTTP): status=$status reason=" . substr($reason, 0, 200));
+        return false;
     }
 
     /**
