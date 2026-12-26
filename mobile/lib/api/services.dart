@@ -28,6 +28,21 @@ class Api {
     return (status, user);
   }
 
+  /// OAuth client ID that Google ID tokens must be issued for; `null` when the server
+  /// has no Google sign-in configured.
+  static Future<String?> googleServerClientId() async {
+    final data = _data(await _c.get('/auth/google/config'));
+    final id = data is Map ? data['serverClientId'] : null;
+    return id is String && id.isNotEmpty ? id : null;
+  }
+
+  /// Exchanges a Google ID token for the usual PHP session.
+  static Future<AppUser?> googleLogin(String idToken) async {
+    final data = Map<String, dynamic>.from(_data(await _c.post('/auth/google/token', {'idToken': idToken})) as Map);
+    _c.useCsrf(data['csrfToken'] as String?);
+    return data['user'] is Map ? AppUser.fromJson(Map<String, dynamic>.from(data['user'] as Map)) : null;
+  }
+
   static Future<void> logout() async {
     try {
       await _c.post('/auth/logout');

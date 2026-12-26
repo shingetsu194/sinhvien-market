@@ -254,6 +254,9 @@ $router->get('api/auth/csrf', 'NextApi', 'csrf');
 $router->post('api/auth/login', 'NextApi', 'login');
 $router->post('api/auth/register', 'NextApi', 'register');
 $router->post('api/auth/logout', 'NextApi', 'logout');
+// Google sign-in for the Android app (ID token checked on the server).
+$router->get('api/auth/google/config', 'NextApi', 'googleMobileConfig');
+$router->post('api/auth/google/token', 'NextApi', 'googleTokenLogin');
 $router->post('api/auth/password/forgot/question', 'NextApi', 'forgotPasswordQuestion');
 $router->post('api/auth/password/forgot/answer', 'NextApi', 'forgotPasswordAnswer');
 $router->post('api/auth/password/reset', 'NextApi', 'resetPassword');

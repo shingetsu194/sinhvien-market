@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../api/api_client.dart';
+import '../api/google_auth.dart';
 import '../api/models.dart';
 import '../config.dart';
 import '../state/session.dart';
@@ -202,6 +203,7 @@ String errorText(Object error) {
     if (error.status == 401) Session.instance.expired();
     return error.message;
   }
+  if (error is GoogleAuthError) return error.message;
   return 'Có lỗi xảy ra. Vui lòng thử lại.';
 }
 

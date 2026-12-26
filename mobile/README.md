@@ -65,6 +65,24 @@ flutter build apk --release
 - Bản release hiện ký bằng khóa debug (đủ để cài thử). Muốn phát hành thật cần tạo keystore riêng
   (`android/key.properties`, không đưa vào git).
 
+### Đăng nhập bằng Google
+
+Nút **"Tiếp tục với Google"** ở màn hình đăng nhập dùng gói `google_sign_in`. App hỏi máy chủ
+`GET /api/auth/google/config` để lấy OAuth client ID (Web client mà website đang dùng), xin Google
+một ID token cho client đó rồi gửi `POST /api/auth/google/token`. Máy chủ kiểm tra chữ ký, nguồn
+phát, đối tượng (aud) và hạn của token bằng khóa công khai của Google, sau đó áp dụng đúng quy tắc
+như đăng nhập Google trên web (tìm theo Google ID → liên kết email đã xác minh → tạo tài khoản mới;
+tài khoản bị khóa và tài khoản quản trị không vào được).
+
+Cần thêm một lần trên Google Cloud Console (cùng project với Web client):
+**APIs & Services → Credentials → Create credentials → OAuth client ID → Android**, điền
+- Package name: `vn.sinhvienmarket.sinhvien_market`
+- SHA-1 của khóa ký APK. Bản release hiện ký bằng khóa debug của máy build, xem bằng
+  `keytool -list -v -keystore %USERPROFILE%\.android\debug.keystore -alias androiddebugkey -storepass android`.
+  Build trên máy khác (khóa debug khác) thì thêm SHA-1 của máy đó.
+
+Thiếu bước này, Google báo lỗi cấu hình và app hiện "Ứng dụng chưa được đăng ký với Google".
+
 ### Liên kết với website
 
 - Chép APK vào `sinhvien-market-next/frontend/public/downloads/sinhvienmarket.apk` (đã có trong `.gitignore`):

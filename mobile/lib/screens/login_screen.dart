@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../api/google_auth.dart';
 import '../api/services.dart';
 import '../state/session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
-/// Đăng nhập bằng tài khoản sinh viên của website. Đăng ký, OTP, quên mật khẩu và
-/// Google làm trên web (same rules: lockout after failed attempts, single session).
+/// Đăng nhập bằng tài khoản sinh viên của website (email + mật khẩu, hoặc Google).
+/// Đăng ký, OTP và quên mật khẩu làm trên web (same rules: lockout after failed
+/// attempts, single session).
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -47,6 +49,23 @@ class _LoginScreenState extends State<LoginScreen> {
       }
       Session.instance.signedInAs(user ?? await Api.me());
       if (mounted) Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted) setState(() => _error = errorText(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _google() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final user = await GoogleAuth.signIn();
+      if (!mounted || user == null) return; // picker closed: stay on this screen
+      Session.instance.signedInAs(user);
+      Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) setState(() => _error = errorText(e));
     } finally {
@@ -101,6 +120,20 @@ class _LoginScreenState extends State<LoginScreen> {
           child: _busy
               ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
               : const Text('Đăng nhập'),
+        ),
+        const SizedBox(height: 16),
+        const Row(children: [
+          Expanded(child: Divider()),
+          Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: Text('hoặc', style: TextStyle(color: Colors.black45))),
+          Expanded(child: Divider()),
+        ]),
+        const SizedBox(height: 16),
+        OutlinedButton.icon(
+          key: const ValueKey('login-google'),
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+          onPressed: _busy ? null : _google,
+          icon: const Text('G', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF4285F4))),
+          label: const Text('Tiếp tục với Google'),
         ),
         const SizedBox(height: 12),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

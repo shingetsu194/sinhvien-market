@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../api/google_auth.dart';
 import '../api/models.dart';
 import '../api/services.dart';
 
@@ -36,6 +37,7 @@ class Session extends ChangeNotifier {
     } catch (_) {
       // Signing out locally is enough when the server is unreachable.
     }
+    await GoogleAuth.signOut();
     user = null;
     notifyListeners();
   }

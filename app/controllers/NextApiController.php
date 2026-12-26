@@ -249,6 +249,108 @@ class NextApiController extends ApiController
         ]);
     }
 
+    /**
+     * Public setting for the Android app: the OAuth client ID it must request
+     * Google ID tokens for (the same Web client ID the website uses).
+     */
+    public function googleMobileConfig(): void
+    {
+        $clientId = $this->googleClientId();
+        $this->success(['enabled' => $clientId !== '', 'serverClientId' => $clientId !== '' ? $clientId : null]);
+    }
+
+    /**
+     * Google sign-in from the Android app. The app sends the Google ID token; the
+     * server checks its signature, issuer, audience (our client ID) and expiry with
+     * Google's public keys, then applies the same account rules as the website:
+     * find by Google ID, else link to the account with the same verified email,
+     * else create a new student account.
+     */
+    public function googleTokenLogin(): void
+    {
+        $this->requireCsrf();
+        $clientId = $this->googleClientId();
+        if ($clientId === '') {
+            $this->error('GOOGLE_DISABLED', 'Máy chủ chưa bật đăng nhập Google.', 503);
+        }
+        $idToken = trim($this->text($this->requestData(), 'idToken'));
+        if ($idToken === '' || strlen($idToken) > 4096) {
+            $this->validationError('Thiếu mã đăng nhập Google.');
+        }
+
+        $ip = $this->clientIp();
+        $attempts = new LoginAttempt();
+        $ipKey = 'i:' . substr(hash('sha256', $ip), 0, 40);
+        if ($attempts->getCount($ipKey, 15) >= 30) {
+            $this->error('RATE_LIMITED', 'Quá nhiều lần đăng nhập thất bại. Vui lòng thử lại sau.', 429);
+        }
+
+        $payload = false;
+        try {
+            $payload = (new \Google\Client(['client_id' => $clientId]))->verifyIdToken($idToken);
+        } catch (\Throwable $e) {
+            error_log('Google token login: verification error ' . get_class($e));
+        }
+        if (!is_array($payload)) {
+            $attempts->increment($ipKey);
+            $this->error('GOOGLE_TOKEN_INVALID', 'Không xác thực được tài khoản Google. Vui lòng thử lại.', 401);
+        }
+
+        $googleId = (string)($payload['sub'] ?? '');
+        $email = trim((string)($payload['email'] ?? ''));
+        $emailVerified = in_array($payload['email_verified'] ?? false, [true, 'true'], true);
+        // Linking by email is safe only when Google proves the user owns the mailbox.
+        if ($googleId === '' || !$emailVerified || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->error('GOOGLE_EMAIL_UNVERIFIED', 'Email của tài khoản Google này chưa được Google xác minh nên không thể dùng để đăng nhập.', 403);
+        }
+        $name = trim((string)($payload['name'] ?? '')) ?: $email;
+        $avatarUrl = (string)($payload['picture'] ?? '');
+
+        $users = new User();
+        $user = $users->findByGoogleId($googleId) ?? $users->findByEmail($email);
+        if ($user) {
+            $users->linkGoogle((int)$user['id'], $googleId, $avatarUrl);
+            $user = $users->findById((int)$user['id']);
+        } else {
+            $user = $users->findById($users->createFromGoogle(mb_substr($name, 0, 100), $email, $googleId, $avatarUrl));
+        }
+        if (!$user) {
+            $this->error('LOGIN_FAILED', 'Không thể đăng nhập lúc này.', 500);
+        }
+
+        // Same rules as the website's Google login.
+        if ((int)($user['is_locked'] ?? 0) === 1) {
+            $this->error('ACCOUNT_LOCKED', 'Tài khoản đang bị khóa. Mở website để xem chi tiết.', 423);
+        }
+        if (($user['role'] ?? 'student') !== 'student') {
+            $this->error('WRONG_ROLE', 'Tài khoản quản trị đăng nhập qua cổng Admin.', 403);
+        }
+        $user['is_student_verified'] = (int)$users->grantStudentBadgeIfEligible($user, true);
+
+        session_regenerate_id(true);
+        $this->establishSession($user, $users);
+        $csrf = $this->csrfToken();
+        try {
+            (new LoginSession())->record((int)$user['id'], $ip, $_SERVER['HTTP_USER_AGENT'] ?? '');
+        } catch (\Throwable $e) {
+            error_log('API LoginSession error: ' . $e->getMessage());
+        }
+        $this->success([
+            'status' => 'ok',
+            'user' => $this->authDto($user),
+            'redirectTo' => '/products',
+            'message' => 'Đăng nhập thành công.',
+            'csrfToken' => $csrf,
+        ]);
+    }
+
+    private function googleClientId(): string
+    {
+        $value = getenv('GOOGLE_CLIENT_ID') ?: ($_ENV['GOOGLE_CLIENT_ID'] ?? '');
+        $value = trim((string)$value);
+        return ($value === '' || $value === 'your_google_client_id') ? '' : $value;
+    }
+
     public function logout(): void
     {
         // Any signed-in account (student, admin, dorm staff) must be able to log
