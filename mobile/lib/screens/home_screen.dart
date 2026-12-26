@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../api/models.dart';
 import '../api/services.dart';
 import '../ui/theme.dart';
+import '../state/session.dart';
+import '../ui/residence_badge.dart';
 import '../ui/widgets.dart';
 
 /// Trang chủ kiểu Shopee: ô tìm kiếm, banner sự kiện KTX, danh mục, "Gợi ý hôm nay" cuộn vô hạn.
@@ -105,6 +107,13 @@ class _HomeScreenState extends State<HomeScreen> {
               child: CustomScrollView(
                 controller: _scroll,
                 slivers: [
+                  // Signed-in students see at once whether they live in the dormitory.
+                  SliverToBoxAdapter(
+                    child: ListenableBuilder(
+                      listenable: Session.instance,
+                      builder: (context, _) => _ResidenceStrip(Session.instance.user),
+                    ),
+                  ),
                   SliverToBoxAdapter(child: _BannerCarousel(events: _events, banners: _home!.banners)),
                   SliverToBoxAdapter(child: _Categories(_home!.categories)),
                   if (_home!.auctions.isNotEmpty) SliverToBoxAdapter(child: _AuctionStrip(_home!.auctions)),
@@ -434,4 +443,39 @@ class _AuctionStrip extends StatelessWidget {
           ),
         ]),
       );
+}
+
+/// "Chào Nam! [KTX · Tòa A]" under the search bar; nothing for guests and admins.
+class _ResidenceStrip extends StatelessWidget {
+  const _ResidenceStrip(this.user);
+
+  final AppUser? user;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = residenceLook(user);
+    if (look == null) return const SizedBox.shrink();
+    final first = user!.name.trim().split(RegExp(r'\s+')).last;
+    final hint = switch (user!.residence?.status) {
+      'resident' => 'Tin của cư dân cùng tòa được ưu tiên ở mục "Gần tôi".',
+      'pending' => 'Đơn ở KTX của bạn đang chờ xếp phòng.',
+      _ => 'Bạn vẫn mua bán bình thường; dịch vụ KTX cần có chỗ ở.',
+    };
+    return Container(
+      key: const ValueKey('home-residence-strip'),
+      color: Colors.white,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          Text('Chào $first!', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+          MyResidenceChip(user),
+        ]),
+        const SizedBox(height: 4),
+        Text(
+          look.detail.isNotEmpty && user!.residence?.status == 'resident' ? '${look.detail} · $hint' : hint,
+          style: const TextStyle(fontSize: 11.5, color: Colors.black54),
+        ),
+      ]),
+    );
+  }
 }

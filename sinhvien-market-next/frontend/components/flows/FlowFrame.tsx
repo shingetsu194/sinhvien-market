@@ -44,8 +44,8 @@ export function FlowFrame({
           Đang kiểm tra phiên đăng nhập...
         </div>
       ) : !user ? (
-        <div className="mx-auto max-w-xl rounded-3xl border border-blue-100 bg-surface px-6 py-12 text-center shadow-sm dark:border-border">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+        <div className="mx-auto max-w-xl rounded-3xl border border-brand-100 bg-surface px-6 py-12 text-center shadow-sm dark:border-border">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
             <LockKeyhole className="h-7 w-7" />
           </div>
           <h1 className="text-2xl font-black text-fg">
@@ -63,18 +63,18 @@ export function FlowFrame({
         </div>
       ) : (
         <>
-          <header className="relative mb-7 overflow-hidden rounded-3xl border border-blue-200/80 bg-linear-to-br from-blue-600 via-blue-700 to-sky-600 p-6 text-white shadow-lg sm:p-7 dark:border-blue-500/30">
+          <header className="relative mb-7 overflow-hidden rounded-3xl border border-brand-200/80 bg-linear-to-br from-brand-600 via-brand-700 to-flame-600 p-6 text-white shadow-lg sm:p-7 dark:border-brand-500/30">
             <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/15 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-16 left-12 h-40 w-40 rounded-full bg-sky-300/20 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-16 left-12 h-40 w-40 rounded-full bg-flame-300/20 blur-3xl" />
             <div className="relative flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-extrabold tracking-wider text-blue-50 uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-extrabold tracking-wider text-brand-50 uppercase">
                   Không gian Cá nhân Sinh viên
                 </span>
                 <h1 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
                   {title}
                 </h1>
-                <p className="mt-1 text-sm text-blue-50/90">{description}</p>
+                <p className="mt-1 text-sm text-brand-50/90">{description}</p>
               </div>
               <div className="hidden items-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-2 backdrop-blur-xs sm:flex">
                 <UserAvatar
@@ -85,7 +85,7 @@ export function FlowFrame({
                 />
                 <div className="text-left">
                   <p className="text-xs font-extrabold text-white">{user.name}</p>
-                  <p className="text-[11px] text-blue-100">{user.email}</p>
+                  <p className="text-[11px] text-brand-100">{user.email}</p>
                 </div>
               </div>
             </div>
@@ -111,14 +111,14 @@ export function FlowFrame({
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition",
                       active
-                        ? "bg-white text-blue-700 shadow-xs"
-                        : "bg-white/15 text-blue-50 hover:bg-white/25 hover:text-white",
+                        ? "bg-white text-brand-700 shadow-xs"
+                        : "bg-white/15 text-brand-50 hover:bg-white/25 hover:text-white",
                     )}
                   >
                     <Icon
                       className={cn(
                         "h-3.5 w-3.5",
-                        active ? "text-blue-600" : "text-sky-200",
+                        active ? "text-brand-600" : "text-flame-200",
                       )}
                     />
                     {item.label}

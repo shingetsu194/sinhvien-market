@@ -18,6 +18,7 @@ import {
 import { MainShell, useMainShell } from "@/components/layout/MainShell";
 import { getPublicProfile, type PublicProfile } from "@/lib/api/profile";
 import { UserAvatar } from "@/components/ui/UserAvatar";
+import { ResidentBadge } from "@/components/ui/ResidenceBadge";
 
 function PublicProfilePageContent() {
   const params = useParams<{ id: string }>();
@@ -88,7 +89,7 @@ function PublicProfilePageContent() {
       </Link>
 
       <section className="overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
-        <div className="h-28 bg-linear-to-r from-blue-600 via-blue-600 to-sky-500 sm:h-36" />
+        <div className="h-28 bg-linear-to-r from-brand-600 via-brand-600 to-flame-500 sm:h-36" />
         <div className="px-5 pb-6 sm:px-8">
           <div className="-mt-12 flex flex-wrap items-end justify-between gap-4 sm:-mt-14">
             <div className="flex items-end gap-4">
@@ -105,6 +106,11 @@ function PublicProfilePageContent() {
                   {profile.name}
                 </h1>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <ResidentBadge
+                    size="md"
+                    resident={profile.residence?.resident}
+                    building={profile.residence?.building}
+                  />
                   {profile.studentVerified ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
                       <BadgeCheck className="h-3.5 w-3.5" />
@@ -135,7 +141,7 @@ function PublicProfilePageContent() {
                 label={`${profile.ratingCount} đánh giá`}
               />
               <RatingStat
-                icon={<PackageOpen className="h-4 w-4 text-blue-500" />}
+                icon={<PackageOpen className="h-4 w-4 text-brand-500" />}
                 value={String(profile.activeProducts.length)}
                 label="tin đang bán"
               />
@@ -210,7 +216,7 @@ function PublicProfilePageContent() {
                 href={`/products/${product.id}`}
                 className="group rounded-2xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg"
               >
-                <div className="flex h-32 items-center justify-center rounded-xl bg-linear-to-br from-blue-500/10 to-sky-500/10 text-primary">
+                <div className="flex h-32 items-center justify-center rounded-xl bg-linear-to-br from-brand-500/10 to-flame-500/10 text-primary">
                   <PackageOpen className="h-10 w-10" />
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-3">

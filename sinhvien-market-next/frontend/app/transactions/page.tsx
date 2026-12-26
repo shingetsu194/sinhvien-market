@@ -41,15 +41,15 @@ const STATUS: Record<
   },
   shipping: {
     label: "Đang chuẩn bị giao",
-    className: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    className: "bg-flame-500/10 text-flame-700 dark:text-flame-300",
   },
   delivered: {
     label: "Đã giao",
-    className: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    className: "bg-brand-500/10 text-brand-700 dark:text-brand-300",
   },
   received: {
     label: "Đã nhận",
-    className: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    className: "bg-brand-500/10 text-brand-700 dark:text-brand-300",
   },
   completed: {
     label: "Hoàn tất",
@@ -57,7 +57,7 @@ const STATUS: Record<
   },
   cancelled: {
     label: "Đã hủy",
-    className: "bg-slate-500/10 text-slate-600 dark:text-slate-300",
+    className: "bg-stone-500/10 text-stone-600 dark:text-stone-300",
   },
 };
 
@@ -177,7 +177,7 @@ function TransactionsContent() {
                     <span
                       className={`mt-0.5 rounded-xl p-2 ${
                         seller
-                          ? "bg-blue-500/10 text-blue-600"
+                          ? "bg-brand-500/10 text-brand-600"
                           : "bg-emerald-500/10 text-emerald-600"
                       }`}
                     >

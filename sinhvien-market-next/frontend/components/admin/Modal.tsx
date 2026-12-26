@@ -13,8 +13,8 @@ type Tone = "indigo" | "cyan" | "red" | "amber" | "emerald";
 
 const toneStyles: Record<Tone, string> = {
   indigo:
-    "from-blue-500 to-sky-500 shadow-[0_8px_24px_rgba(99,102,241,0.4)]",
-  cyan: "from-cyan-500 to-blue-500 shadow-[0_8px_24px_rgba(6,182,212,0.4)]",
+    "from-brand-500 to-flame-500 shadow-[0_8px_24px_rgba(99,102,241,0.4)]",
+  cyan: "from-cyan-500 to-brand-500 shadow-[0_8px_24px_rgba(6,182,212,0.4)]",
   red: "from-red-500 to-red-600 shadow-[0_8px_24px_rgba(239,68,68,0.4)]",
   amber: "from-amber-500 to-orange-500 shadow-[0_8px_24px_rgba(245,158,11,0.4)]",
   emerald:
@@ -22,8 +22,8 @@ const toneStyles: Record<Tone, string> = {
 };
 
 export const toneButtonClass: Record<Tone, string> = {
-  indigo: "bg-gradient-to-r from-blue-500 to-sky-500",
-  cyan: "bg-gradient-to-r from-cyan-500 to-blue-500",
+  indigo: "bg-gradient-to-r from-brand-500 to-flame-500",
+  cyan: "bg-gradient-to-r from-cyan-500 to-brand-500",
   red: "bg-gradient-to-r from-red-500 to-red-600",
   amber: "bg-gradient-to-r from-amber-500 to-orange-500",
   emerald: "bg-gradient-to-r from-emerald-500 to-green-600",
@@ -63,7 +63,7 @@ export function Modal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-slate-900/60 p-4 backdrop-blur-sm"
+      className="modal-backdrop-enter fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-stone-900/60 p-4 backdrop-blur-sm"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

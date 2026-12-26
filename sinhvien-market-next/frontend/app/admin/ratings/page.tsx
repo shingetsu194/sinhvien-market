@@ -30,7 +30,7 @@ function StarBadge({ stars }: { stars: number }) {
               "h-3.5 w-3.5",
               index <= stars
                 ? "fill-amber-400 text-amber-400"
-                : "text-slate-300 dark:text-slate-600",
+                : "text-stone-300 dark:text-stone-600",
             )}
           />
         ))}
@@ -128,17 +128,17 @@ function RatingsContent() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
+          <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
             Tổng lượt đánh giá
           </span>
-          <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
+          <p className="mt-2 text-2xl font-extrabold text-stone-900 dark:text-white">
             {stats.total}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
+          <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
             Điểm trung bình sàn
           </span>
           <p className="mt-2 flex items-center gap-1.5 text-2xl font-extrabold text-amber-500">
@@ -147,8 +147,8 @@ function RatingsContent() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
+          <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
             Đang hiển thị công khai
           </span>
           <p className="mt-2 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
@@ -156,8 +156,8 @@ function RatingsContent() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
+          <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
             Đã ẩn do vi phạm
           </span>
           <p className="mt-2 text-2xl font-extrabold text-rose-600 dark:text-rose-400">
@@ -166,8 +166,8 @@ function RatingsContent() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4 dark:border-slate-800">
+      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 p-4 dark:border-stone-800">
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
@@ -183,8 +183,8 @@ function RatingsContent() {
                 className={cn(
                   "rounded-xl px-3.5 py-2 text-xs font-bold transition",
                   visibilityFilter === tab.key
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700",
+                    ? "bg-brand-600 text-white shadow-xs"
+                    : "bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700",
                 )}
               >
                 {tab.label}
@@ -199,7 +199,7 @@ function RatingsContent() {
                   e.target.value === "all" ? "all" : Number(e.target.value),
                 )
               }
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
             >
               <option value="all">Tất cả mức sao</option>
               <option value={5}>⭐⭐⭐⭐⭐ (5 sao)</option>
@@ -211,7 +211,7 @@ function RatingsContent() {
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               type="text"
               value={searchQuery}
@@ -227,24 +227,24 @@ function RatingsContent() {
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="h-16 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800"
+                className="h-16 animate-pulse rounded-xl bg-stone-100 dark:bg-stone-800"
               />
             ))}
           </div>
         ) : filteredRatings.length === 0 ? (
           <div className="p-12 text-center">
-            <MessageSquareText className="mx-auto mb-2 h-10 w-10 text-slate-400" />
-            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <MessageSquareText className="mx-auto mb-2 h-10 w-10 text-stone-400" />
+            <p className="text-sm font-semibold text-stone-800 dark:text-stone-200">
               Không có đánh giá nào khớp với bộ lọc
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
               Hãy thử chọn lại mức sao hoặc xóa từ khóa tìm kiếm.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-bold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
+              <thead className="border-b border-stone-200 bg-stone-50/80 text-xs font-bold tracking-wider text-stone-500 uppercase dark:border-stone-800 dark:bg-stone-800/50 dark:text-stone-400">
                 <tr>
                   <th className="px-4 py-3.5">#ID</th>
                   <th className="px-4 py-3.5">Người đánh giá</th>
@@ -256,7 +256,7 @@ function RatingsContent() {
                   <th className="px-4 py-3.5 text-right">Hành động</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                 {filteredRatings.map((rt) => {
                   const isHidden = rt.status === "hidden";
                   const busy = togglingId === rt.id;
@@ -264,23 +264,23 @@ function RatingsContent() {
                     <tr
                       key={rt.id}
                       className={cn(
-                        "align-top transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40",
-                        isHidden && "bg-slate-50/50 opacity-75 dark:bg-slate-900/40",
+                        "align-top transition hover:bg-stone-50/80 dark:hover:bg-stone-800/40",
+                        isHidden && "bg-stone-50/50 opacity-75 dark:bg-stone-900/40",
                       )}
                     >
-                      <td className="px-4 py-4 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-4 font-mono text-xs font-bold text-stone-500 dark:text-stone-400">
                         #{rt.id}
                       </td>
 
                       <td className="px-4 py-4">
                         <Link
                           href={`/admin/users/detail?id=${rt.raterId}`}
-                          className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                          className="inline-flex items-center gap-1 font-semibold text-stone-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
                         >
                           {rt.raterName}
                           <ExternalLink className="h-3 w-3 opacity-60" />
                         </Link>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-stone-500 dark:text-stone-400">
                           {rt.raterEmail}
                         </p>
                       </td>
@@ -288,12 +288,12 @@ function RatingsContent() {
                       <td className="px-4 py-4">
                         <Link
                           href={`/admin/users/detail?id=${rt.rateeId}`}
-                          className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                          className="inline-flex items-center gap-1 font-semibold text-stone-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
                         >
                           {rt.rateeName}
                           <ExternalLink className="h-3 w-3 opacity-60" />
                         </Link>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-stone-500 dark:text-stone-400">
                           {rt.rateeEmail}
                         </p>
                       </td>
@@ -305,22 +305,22 @@ function RatingsContent() {
                       <td className="max-w-md px-4 py-4">
                         <p
                           className={cn(
-                            "text-sm leading-relaxed text-slate-700 dark:text-slate-200",
+                            "text-sm leading-relaxed text-stone-700 dark:text-stone-200",
                             isHidden && "line-through opacity-75",
                           )}
                         >
                           {rt.comment || (
-                            <span className="italic text-slate-400">
+                            <span className="italic text-stone-400">
                               Không để lại bình luận
                             </span>
                           )}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                           📦 Giao dịch #{rt.transactionId} • {rt.productTitle}
                         </p>
                       </td>
 
-                      <td className="px-4 py-4 text-xs whitespace-nowrap text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-4 text-xs whitespace-nowrap text-stone-500 dark:text-stone-400">
                         {formatDateTimeVi(rt.createdAt)}
                       </td>
 

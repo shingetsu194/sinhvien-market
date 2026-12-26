@@ -21,6 +21,9 @@ import type {
 export type MarketplaceProduct = Omit<AdminProduct, "sellerEmail"> & {
   imageUrl: string | null;
   sellerVerified: boolean;
+  /** Seller lives in the dormitory today (assigned bed); building only, never the room. */
+  sellerResident?: boolean;
+  sellerBuilding?: string | null;
   currentPrice: number | null;
   isAtFloor: boolean | null;
   aiMatchScore?: number;
@@ -109,16 +112,16 @@ function escapeSvgText(str: string): string {
 
 function makeProductThumbSvg(product: AdminProduct): string {
   const palettes: Record<number, [string, string, string]> = {
-    1: ["#1e40af", "#2563eb", "📚 Sách & Giáo trình"],
-    2: ["#1d4ed8", "#0284c7", "🎧 Đồ điện tử"],
-    3: ["#0369a1", "#0ea5e9", "🏠 Đồ gia dụng KTX"],
+    1: ["#1e40af", "#cc3b18", "📚 Sách & Giáo trình"],
+    2: ["#b13317", "#0284c7", "🎧 Đồ điện tử"],
+    3: ["#0369a1", "#f7850f", "🏠 Đồ gia dụng KTX"],
     4: ["#0c4a6e", "#0284c7", "👕 Thời trang SV"],
-    5: ["#1e3a8a", "#3b82f6", "📐 Đồ dùng học tập"],
+    5: ["#1e3a8a", "#ef5a2f", "📐 Đồ dùng học tập"],
     6: ["#075985", "#0284c7", "🎸 Nhạc cụ & Giải trí"],
   };
   const [fromColor, toColor, badge] = palettes[product.categoryId] ?? [
     "#1e40af",
-    "#2563eb",
+    "#cc3b18",
     "🛍️ SinhVienMarket",
   ];
   const shortTitle =

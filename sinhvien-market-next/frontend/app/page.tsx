@@ -37,14 +37,16 @@ import type {
 } from "@/lib/types/admin";
 import { cn } from "@/lib/cn";
 import { formatDateTimeVi, formatVnd } from "@/lib/validation/admin";
+import { MyResidenceChip, ResidentBadge } from "@/components/ui/ResidenceBadge";
+import { PhuongPetals } from "@/components/ui/PhuongPetals";
 
 const CATEGORY_GRADIENTS = [
-  "from-blue-600 to-sky-500 shadow-blue-500/25",
-  "from-sky-500 to-cyan-500 shadow-sky-500/25",
-  "from-blue-500 to-blue-600 shadow-blue-500/25",
-  "from-cyan-600 to-blue-600 shadow-cyan-500/25",
-  "from-blue-700 to-blue-500 shadow-blue-600/25",
-  "from-sky-600 to-blue-500 shadow-sky-500/25",
+  "from-brand-600 to-flame-500 shadow-brand-500/25",
+  "from-flame-500 to-cyan-500 shadow-flame-500/25",
+  "from-brand-500 to-brand-600 shadow-brand-500/25",
+  "from-cyan-600 to-brand-600 shadow-cyan-500/25",
+  "from-brand-700 to-brand-500 shadow-brand-600/25",
+  "from-flame-600 to-brand-500 shadow-flame-500/25",
 ];
 
 function HomeContent() {
@@ -141,7 +143,7 @@ function HomeContent() {
                         "block relative h-44 sm:h-60 md:h-72 w-full overflow-hidden",
                         slide.kind === "event"
                           ? "bg-linear-to-r from-fuchsia-700 via-violet-700 to-indigo-700"
-                          : "bg-linear-to-r from-blue-700 via-blue-600 to-sky-600",
+                          : "bg-linear-to-r from-brand-700 via-brand-600 to-flame-600",
                       )}
                     >
                       {slide.imageUrl && (
@@ -160,7 +162,7 @@ function HomeContent() {
                           "absolute inset-0 bg-linear-to-t to-transparent",
                           slide.kind === "event"
                             ? "from-violet-950/85 via-violet-950/20"
-                            : "from-blue-950/80 via-blue-950/25",
+                            : "from-brand-950/80 via-brand-950/25",
                         )}
                       />
                       <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4 text-white">
@@ -178,7 +180,7 @@ function HomeContent() {
                         <span
                           className={cn(
                             "hidden shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-extrabold shadow-md sm:inline-flex",
-                            slide.kind === "event" ? "text-violet-700" : "text-blue-700",
+                            slide.kind === "event" ? "text-violet-700" : "text-brand-700",
                           )}
                         >
                           {slide.cta}
@@ -238,35 +240,53 @@ function HomeContent() {
         </section>
       )}
 
-      <section className="relative overflow-hidden border-b border-blue-100 bg-linear-to-br from-blue-50 via-white to-sky-100/70 py-14 lg:py-20 dark:border-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950">
-        <div className="pointer-events-none absolute -top-40 -left-32 h-[460px] w-[460px] rounded-full bg-blue-400/15 blur-[95px]" />
-        <div className="pointer-events-none absolute -right-24 -bottom-40 h-[400px] w-[400px] rounded-full bg-sky-400/15 blur-[95px]" />
+      <section className="relative overflow-hidden border-b border-brand-100 bg-linear-to-br from-brand-50 via-white to-flame-100/70 py-14 lg:py-20 dark:border-stone-800 dark:from-stone-950 dark:via-stone-900 dark:to-brand-950">
+        <div className="pointer-events-none absolute -top-40 -left-32 h-[460px] w-[460px] rounded-full bg-brand-400/15 blur-[95px]" />
+        <div className="pointer-events-none absolute -right-24 -bottom-40 h-[400px] w-[400px] rounded-full bg-flame-400/15 blur-[95px]" />
+        <PhuongPetals />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4">
           <div className="flex flex-col items-center gap-12 lg:flex-row">
             <div className="text-center lg:w-1/2 lg:text-left">
-              <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold tracking-wider text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-sky-300">
-                <Zap className="h-3.5 w-3.5 text-blue-600 dark:text-sky-400" />
+              <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-xs font-bold tracking-wider text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-flame-300">
+                <Zap className="h-3.5 w-3.5 text-brand-600 dark:text-flame-400" />
                 Đấu giá ngược · Mua bán · Trao đổi · Ký túc xá
               </div>
 
-              <h1 className="text-4xl leading-tight font-black tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+              {user?.role === "student" && (
+                <div
+                  data-testid="home-residence-greeting"
+                  className="mb-4 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-stone-700 lg:justify-start dark:text-stone-200"
+                >
+                  <span>Chào {user.name.trim().split(/\s+/).pop()}!</span>
+                  <MyResidenceChip user={user} />
+                  <span className="text-xs font-normal text-muted">
+                    {user.residence?.status === "resident"
+                      ? "Tin của cư dân cùng tòa được ưu tiên khi bạn bật “Gần tôi”."
+                      : user.residence?.status === "pending"
+                        ? "Đơn ở KTX của bạn đang chờ xếp phòng."
+                        : "Bạn vẫn mua bán bình thường; dịch vụ KTX cần có chỗ ở."}
+                  </span>
+                </div>
+              )}
+
+              <h1 className="text-4xl leading-tight font-black tracking-tight text-stone-900 sm:text-5xl lg:text-6xl dark:text-white">
                 Chợ Sinh Viên
                 <br />
-                <span className="bg-linear-to-r from-blue-700 via-blue-600 to-sky-500 bg-clip-text text-transparent dark:from-blue-400 dark:to-sky-300">
+                <span className="bg-linear-to-r from-brand-700 via-brand-600 to-flame-500 bg-clip-text text-transparent dark:from-brand-400 dark:to-flame-300">
                   KTX Đại học Quốc gia
                 </span>
               </h1>
 
-              <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-slate-600 lg:mx-0 lg:text-lg dark:text-slate-300">
+              <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-stone-600 lg:mx-0 lg:text-lg dark:text-stone-300">
                 Mua bán sách giáo trình, đồ điện tử, đồ dùng KTX với giá sinh viên hợp lý nhất. Tham gia đấu giá ngược —{" "}
-                <strong className="text-blue-700 dark:text-sky-300">giá tự giảm theo thời gian</strong>, chốt đơn ngay khi ưng ý!
+                <strong className="text-brand-700 dark:text-flame-300">giá tự giảm theo thời gian</strong>, chốt đơn ngay khi ưng ý!
               </p>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3.5 lg:justify-start">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-sky-600 px-7 py-3.5 text-base font-extrabold text-white shadow-[0_8px_24px_rgba(37,99,235,0.3)] transition hover:-translate-y-0.5 hover:brightness-105"
+                  className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-brand-600 to-flame-600 px-7 py-3.5 text-base font-extrabold text-white shadow-[0_8px_24px_rgba(204,59,24,0.3)] transition hover:-translate-y-0.5 hover:brightness-105"
                 >
                   <ShoppingBag className="h-5 w-5" />
                   Mua sắm ngay
@@ -276,15 +296,15 @@ function HomeContent() {
                   user.role === "admin" ? (
                     <Link
                       href="/admin"
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-blue-200 bg-white px-7 py-3.5 text-base font-extrabold text-blue-700 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300"
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-200 bg-white px-7 py-3.5 text-base font-extrabold text-brand-700 shadow-xs transition hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 dark:border-stone-700 dark:bg-stone-800 dark:text-flame-300"
                     >
-                      <ShieldCheck className="h-5 w-5 text-blue-600 dark:text-sky-400" />
+                      <ShieldCheck className="h-5 w-5 text-brand-600 dark:text-flame-400" />
                       Vào Admin Panel
                     </Link>
                   ) : (
                     <Link
                       href="/products"
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-blue-200 bg-white px-7 py-3.5 text-base font-bold text-blue-700 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-200 bg-white px-7 py-3.5 text-base font-bold text-brand-700 shadow-xs transition hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
                     >
                       <PlusCircle className="h-5 w-5" />
                       Khám phá sản phẩm
@@ -294,14 +314,14 @@ function HomeContent() {
                   <>
                     <Link
                       href="/login"
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-blue-200 bg-white px-6 py-3.5 text-base font-bold text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-blue-400 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-200 bg-white px-6 py-3.5 text-base font-bold text-stone-700 shadow-xs transition hover:-translate-y-0.5 hover:border-brand-400 hover:text-brand-700 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
                     >
                       <LogIn className="h-5 w-5" />
                       Đăng nhập
                     </Link>
                     <Link
                       href="/register"
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-blue-200 bg-blue-50 px-6 py-3.5 text-base font-bold text-blue-700 transition hover:-translate-y-0.5 hover:bg-blue-100 dark:border-blue-500/40 dark:bg-blue-500/20 dark:text-sky-200"
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-200 bg-brand-50 px-6 py-3.5 text-base font-bold text-brand-700 transition hover:-translate-y-0.5 hover:bg-brand-100 dark:border-brand-500/40 dark:bg-brand-500/20 dark:text-flame-200"
                     >
                       <UserPlus className="h-5 w-5" />
                       Đăng ký miễn phí
@@ -310,30 +330,30 @@ function HomeContent() {
                 )}
               </div>
 
-              <div className="mt-10 inline-flex items-center rounded-2xl border border-blue-100 bg-white px-6 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="mt-10 inline-flex items-center rounded-2xl border border-brand-100 bg-white px-6 py-4 shadow-sm dark:border-stone-800 dark:bg-stone-900">
                 <div className="px-4 text-center">
-                  <span className="block text-2xl font-black text-blue-600 dark:text-sky-400">
+                  <span className="block text-2xl font-black text-brand-600 dark:text-flame-400">
                     {stats?.activeProducts ?? products.length}+
                   </span>
-                  <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+                  <span className="mt-0.5 block text-xs text-stone-500 dark:text-stone-400">
                     Sản phẩm đang bán
                   </span>
                 </div>
-                <div className="h-9 w-px bg-blue-100 dark:bg-slate-800" />
+                <div className="h-9 w-px bg-brand-100 dark:bg-stone-800" />
                 <div className="px-4 text-center">
-                  <span className="block text-2xl font-black text-blue-600 dark:text-sky-400">
+                  <span className="block text-2xl font-black text-brand-600 dark:text-flame-400">
                     {stats?.totalUsers ?? 7}+
                   </span>
-                  <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+                  <span className="mt-0.5 block text-xs text-stone-500 dark:text-stone-400">
                     Thành viên KTX
                   </span>
                 </div>
-                <div className="h-9 w-px bg-blue-100 dark:bg-slate-800" />
+                <div className="h-9 w-px bg-brand-100 dark:bg-stone-800" />
                 <div className="px-4 text-center">
-                  <span className="block text-2xl font-black text-blue-600 dark:text-sky-400">
+                  <span className="block text-2xl font-black text-brand-600 dark:text-flame-400">
                     {stats?.txToday ?? 2}+
                   </span>
-                  <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+                  <span className="mt-0.5 block text-xs text-stone-500 dark:text-stone-400">
                     GD hôm nay
                   </span>
                 </div>
@@ -341,58 +361,58 @@ function HomeContent() {
             </div>
 
             <div className="hidden justify-center lg:flex lg:w-1/2">
-              <div className="w-full max-w-[390px] rounded-3xl border border-blue-100 bg-white p-7 shadow-[0_20px_50px_rgba(37,99,235,0.1)] dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex items-center gap-4 border-b border-slate-100 py-4 dark:border-slate-800">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-sky-500 text-white shadow-sm">
+              <div className="w-full max-w-[390px] rounded-3xl border border-brand-100 bg-white p-7 shadow-[0_20px_50px_rgba(204,59,24,0.1)] dark:border-stone-800 dark:bg-stone-900">
+                <div className="flex items-center gap-4 border-b border-stone-100 py-4 dark:border-stone-800">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-600 to-flame-500 text-white shadow-sm">
                     <Zap className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="text-sm font-bold text-stone-900 dark:text-white">
                       Đấu giá ngược thông minh
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                       Giá giảm dần tự động — mua ngay khi thấy hợp lý
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 border-b border-slate-100 py-4 dark:border-slate-800">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-sky-500 to-blue-600 text-white shadow-sm">
+                <div className="flex items-center gap-4 border-b border-stone-100 py-4 dark:border-stone-800">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-flame-500 to-brand-600 text-white shadow-sm">
                     <Gift className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="text-sm font-bold text-stone-900 dark:text-white">
                       Sự kiện Giveaway hàng tuần
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                       Quay số trúng thưởng công khai dành cho sinh viên
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 border-b border-slate-100 py-4 dark:border-slate-800">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-blue-500 to-cyan-500 text-white shadow-sm">
+                <div className="flex items-center gap-4 border-b border-stone-100 py-4 dark:border-stone-800">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-500 to-cyan-500 text-white shadow-sm">
                     <CreditCard className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="text-sm font-bold text-stone-900 dark:text-white">
                       Thanh toán tiện lợi
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                       Hỗ trợ ZaloPay, chuyển khoản ngân hàng và COD tại KTX
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 py-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-blue-700 to-blue-500 text-white shadow-sm">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-700 to-brand-500 text-white shadow-sm">
                     <ShieldCheck className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="text-sm font-bold text-stone-900 dark:text-white">
                       Kiểm duyệt & Bảo mật 2 lớp
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                       Xác thực OTP sinh viên & hệ thống kiểm duyệt Admin 24/7
                     </p>
                   </div>
@@ -406,7 +426,7 @@ function HomeContent() {
       {giveaway && (
         <section
           id="giveaway"
-          className="relative overflow-hidden bg-linear-to-br from-blue-600 via-blue-700 to-sky-700 py-14 text-white"
+          className="relative overflow-hidden bg-linear-to-br from-brand-600 via-brand-700 to-flame-700 py-14 text-white"
         >
           <div className="mx-auto max-w-7xl px-4">
             <div className="flex flex-col items-center justify-center gap-8 rounded-3xl border border-white/20 bg-white/10 p-8 text-center backdrop-blur-md md:flex-row md:text-left">
@@ -429,19 +449,19 @@ function HomeContent() {
               </div>
 
               <div className="flex-1">
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-xs font-extrabold tracking-wider text-blue-50 uppercase">
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-xs font-extrabold tracking-wider text-brand-50 uppercase">
                   <Sparkles className="h-3.5 w-3.5" />
                   Sự kiện Giveaway đặc biệt
                 </span>
                 <h2 className="mt-2.5 text-2xl font-black text-white sm:text-3xl">
                   {giveaway.title}
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-50/90 sm:text-base">
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-50/90 sm:text-base">
                   {giveaway.description}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-blue-100 md:justify-start">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-brand-100 md:justify-start">
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-4 w-4 text-sky-200" />
+                    <Clock className="h-4 w-4 text-flame-200" />
                     Hạn đăng ký:{" "}
                     <strong className="text-white">
                       {formatDateTimeVi(giveaway.endTime)}
@@ -461,7 +481,7 @@ function HomeContent() {
                   {!user ? (
                     <Link
                       href="/login"
-                      className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-extrabold text-blue-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50"
+                      className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-extrabold text-brand-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-brand-50"
                     >
                       <LogIn className="h-4 w-4" />
                       Đăng nhập để tham gia miễn phí
@@ -469,7 +489,7 @@ function HomeContent() {
                   ) : user.role === "admin" ? (
                     <Link
                       href={`/admin/giveaway-spin?id=${giveaway.id}`}
-                      className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-black text-blue-700 shadow-lg transition hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-black text-brand-700 shadow-lg transition hover:-translate-y-0.5"
                     >
                       <Dices className="h-4 w-4" />
                       Mở bàn quay số Admin
@@ -483,7 +503,7 @@ function HomeContent() {
                     <button
                       type="button"
                       onClick={() => setJoinedGiveaway(true)}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-extrabold text-blue-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-extrabold text-brand-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-brand-50"
                     >
                       <Dices className="h-4 w-4" />
                       Tham gia vòng quay ngay!
@@ -529,7 +549,7 @@ function HomeContent() {
                   href={`/products/${p.id}`}
                   className="group flex flex-col overflow-hidden rounded-2xl border-2 border-border bg-surface transition duration-300 hover:-translate-y-1.5 hover:border-rose-400/60 hover:shadow-xl"
                 >
-                  <div className="relative flex h-44 items-center justify-center overflow-hidden bg-linear-to-br from-rose-500/10 via-orange-500/10 to-blue-500/10">
+                  <div className="relative flex h-44 items-center justify-center overflow-hidden bg-linear-to-br from-rose-500/10 via-orange-500/10 to-brand-500/10">
                     {p.imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -562,6 +582,7 @@ function HomeContent() {
                         <span className="block text-[11px] text-muted">
                           Người bán: {p.sellerName}
                         </span>
+                        <ResidentBadge size="xs" resident={p.sellerResident} building={p.sellerBuilding} className="mt-1" />
                       </div>
                       <span className="inline-flex items-center gap-1 rounded-xl bg-rose-500/10 px-2.5 py-1 text-xs font-bold text-rose-500">
                         <ArrowDownCircle className="h-4 w-4" />
@@ -657,7 +678,7 @@ function HomeContent() {
               <Link
                 key={p.id}
                 href={`/products/${p.id}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border-2 border-border bg-surface transition duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg"
+                className="svm-lift group flex flex-col overflow-hidden rounded-2xl border-2 border-border bg-surface"
               >
                 <div className="relative flex h-36 items-center justify-center overflow-hidden bg-surface-2">
                   {p.imageUrl ? (
@@ -676,10 +697,13 @@ function HomeContent() {
                     </span>
                   )}
                   {p.type === "exchange" && (
-                    <span className="absolute top-2 left-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-500 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-xs">
+                    <span className="absolute top-2 left-2 rounded-full bg-linear-to-r from-cyan-500 to-brand-500 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-xs">
                       🔄 Trao đổi
                     </span>
                   )}
+                  <span className="absolute bottom-2 left-2">
+                    <ResidentBadge size="xs" resident={p.sellerResident} building={p.sellerBuilding} className="shadow-xs" />
+                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-3.5">
@@ -706,7 +730,7 @@ function HomeContent() {
       </section>
 
       {!user && (
-        <section className="relative overflow-hidden bg-linear-to-br from-blue-600 via-blue-700 to-sky-600 py-16 text-center text-white">
+        <section className="relative overflow-hidden bg-linear-to-br from-brand-600 via-brand-700 to-flame-600 py-16 text-center text-white">
           <div className="relative z-10 mx-auto max-w-3xl px-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-4 py-1 text-xs font-extrabold tracking-wider uppercase">
               <Rocket className="h-3.5 w-3.5" />
@@ -715,13 +739,13 @@ function HomeContent() {
             <h2 className="mt-4 text-3xl font-black sm:text-4xl">
               Sẵn sàng mua sắm & thanh lý đồ KTX thông minh?
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-base text-blue-50/90">
+            <p className="mx-auto mt-3 max-w-lg text-base text-brand-50/90">
               Đăng ký miễn phí bằng email sinh viên, đăng bài trong 2 phút, tiết kiệm hàng trăm nghìn mỗi học kỳ.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 rounded-2xl bg-white px-7 py-3.5 text-sm font-extrabold text-blue-700 shadow-xl transition hover:-translate-y-0.5 hover:bg-blue-50"
+                className="inline-flex items-center gap-2 rounded-2xl bg-white px-7 py-3.5 text-sm font-extrabold text-brand-700 shadow-xl transition hover:-translate-y-0.5 hover:bg-brand-50"
               >
                 <UserPlus className="h-4 w-4" />
                 Tạo tài khoản ngay

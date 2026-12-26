@@ -116,7 +116,7 @@ function ResetPasswordContent() {
         </Alert>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+      <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         <input type="hidden" {...register("email")} />
         <input type="hidden" {...register("token")} />
 

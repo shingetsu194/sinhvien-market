@@ -45,7 +45,7 @@ const STATUS_BADGE_MAP: Record<
   ignored: {
     label: "⏭️ Đã bỏ qua",
     badgeClass:
-      "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
+      "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300",
   },
 };
 
@@ -211,9 +211,9 @@ function SystemReportsContent() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
               Đang chờ xử lý
             </span>
             <Clock className="h-5 w-5 text-amber-500" />
@@ -221,14 +221,14 @@ function SystemReportsContent() {
           <p className="mt-2 text-2xl font-extrabold text-amber-600 dark:text-amber-400">
             {counts.pending}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
             Phiếu tố cáo cần Admin kiểm tra
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
               Đã xác minh & xử lý
             </span>
             <CheckCircle2 className="h-5 w-5 text-emerald-500" />
@@ -236,29 +236,29 @@ function SystemReportsContent() {
           <p className="mt-2 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
             {counts.resolved}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
             Đã lưu bằng chứng và hướng giải quyết
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
               Đã bỏ qua
             </span>
-            <SkipForward className="h-5 w-5 text-slate-400" />
+            <SkipForward className="h-5 w-5 text-stone-400" />
           </div>
-          <p className="mt-2 text-2xl font-extrabold text-slate-700 dark:text-slate-200">
+          <p className="mt-2 text-2xl font-extrabold text-stone-700 dark:text-stone-200">
             {counts.ignored}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
             Báo cáo nhầm lẫn hoặc thiếu bằng chứng
           </p>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4 dark:border-slate-800">
+      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 p-4 dark:border-stone-800">
           <div className="flex flex-wrap items-center gap-2">
             {tabs.map((tab) => {
               const active = activeTab === tab.key;
@@ -270,8 +270,8 @@ function SystemReportsContent() {
                   className={cn(
                     "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition",
                     active
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700",
+                      ? "bg-brand-600 text-white shadow-xs"
+                      : "bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700",
                   )}
                 >
                   <span>{tab.label}</span>
@@ -280,7 +280,7 @@ function SystemReportsContent() {
                       "rounded-full px-2 py-0.5 text-[11px]",
                       active
                         ? "bg-white/20 text-white"
-                        : "bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-300",
+                        : "bg-white text-stone-700 dark:bg-stone-900 dark:text-stone-300",
                     )}
                   >
                     {tab.count}
@@ -291,7 +291,7 @@ function SystemReportsContent() {
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               type="text"
               value={searchQuery}
@@ -307,24 +307,24 @@ function SystemReportsContent() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-20 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800"
+                className="h-20 animate-pulse rounded-xl bg-stone-100 dark:bg-stone-800"
               />
             ))}
           </div>
         ) : filteredReports.length === 0 ? (
           <div className="p-12 text-center">
             <ShieldCheck className="mx-auto mb-2 h-10 w-10 text-emerald-500" />
-            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <p className="text-sm font-semibold text-stone-800 dark:text-stone-200">
               Không có báo cáo vi phạm nào trong mục này
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
               Mọi phiếu tố cáo của sinh viên đều đã được kiểm duyệt.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-bold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
+              <thead className="border-b border-stone-200 bg-stone-50/80 text-xs font-bold tracking-wider text-stone-500 uppercase dark:border-stone-800 dark:bg-stone-800/50 dark:text-stone-400">
                 <tr>
                   <th className="px-4 py-3.5">#ID</th>
                   <th className="px-4 py-3.5">Người báo cáo</th>
@@ -335,27 +335,27 @@ function SystemReportsContent() {
                   <th className="px-4 py-3.5 text-right">Hành động</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                 {filteredReports.map((rp) => {
                   const statusBadge = STATUS_BADGE_MAP[rp.status];
                   return (
                     <tr
                       key={rp.id}
-                      className="align-top transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                      className="align-top transition hover:bg-stone-50/80 dark:hover:bg-stone-800/40"
                     >
-                      <td className="px-4 py-4 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-4 font-mono text-xs font-bold text-stone-500 dark:text-stone-400">
                         #{rp.id}
                       </td>
 
                       <td className="px-4 py-4">
                         <Link
                           href={`/admin/users/detail?id=${rp.reporterId}`}
-                          className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
+                          className="inline-flex items-center gap-1 font-semibold text-stone-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
                         >
                           {rp.reporterName}
                           <ExternalLink className="h-3 w-3 opacity-60" />
                         </Link>
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                           ID: #{rp.reporterId}
                         </p>
                       </td>
@@ -373,17 +373,17 @@ function SystemReportsContent() {
                             <div className="mt-1 flex items-center gap-2 text-xs">
                               <Link
                                 href={`/admin/users/violations?id=${rp.targetUserId}`}
-                                className="text-blue-600 hover:underline dark:text-blue-400"
+                                className="text-brand-600 hover:underline dark:text-brand-400"
                               >
                                 Xem lịch sử gậy
                               </Link>
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-400">—</span>
+                          <span className="text-xs text-stone-400">—</span>
                         )}
                         {rp.productTitle && (
-                          <p className="mt-1 line-clamp-1 max-w-[220px] rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          <p className="mt-1 line-clamp-1 max-w-[220px] rounded-lg bg-stone-100 px-2 py-1 text-xs text-stone-600 dark:bg-stone-800 dark:text-stone-300">
                             📦 SP #{rp.productId}: {rp.productTitle}
                           </p>
                         )}
@@ -394,7 +394,7 @@ function SystemReportsContent() {
                           <ShieldAlert className="h-3.5 w-3.5" />
                           {rp.reason}
                         </span>
-                        <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="mt-1.5 text-xs leading-relaxed text-stone-600 dark:text-stone-300">
                           {rp.description}
                         </p>
                         {rp.evidenceUrl && (
@@ -402,7 +402,7 @@ function SystemReportsContent() {
                             href={rp.evidenceUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-2 inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-1 text-xs font-semibold text-blue-600 hover:bg-blue-100 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"
+                            className="mt-2 inline-flex items-center gap-1 rounded-lg border border-brand-200 bg-brand-50/70 px-2.5 py-1 text-xs font-semibold text-brand-600 hover:bg-brand-100 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300"
                           >
                             <Link2 className="h-3.5 w-3.5" />
                             Xem bằng chứng đính kèm
@@ -410,8 +410,8 @@ function SystemReportsContent() {
                           </a>
                         )}
                         {rp.adminNote && (
-                          <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-2 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
-                            <span className="font-bold text-slate-800 dark:text-slate-200">
+                          <div className="mt-2 rounded-lg border border-stone-200 bg-stone-50 p-2 text-xs text-stone-600 dark:border-stone-700 dark:bg-stone-800/70 dark:text-stone-300">
+                            <span className="font-bold text-stone-800 dark:text-stone-200">
                               Ghi chú Admin:{" "}
                             </span>
                             {rp.adminNote}
@@ -430,7 +430,7 @@ function SystemReportsContent() {
                         </span>
                       </td>
 
-                      <td className="px-4 py-4 text-xs whitespace-nowrap text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-4 text-xs whitespace-nowrap text-stone-500 dark:text-stone-400">
                         {formatDateTimeVi(rp.createdAt)}
                       </td>
 
@@ -451,13 +451,13 @@ function SystemReportsContent() {
                                 setIgnoreTarget(rp);
                                 setIgnoreNote("");
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-600 transition hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
                             >
                               Bỏ qua
                             </button>
                           </div>
                         ) : (
-                          <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+                          <span className="text-xs font-medium text-stone-400 dark:text-stone-500">
                             Đã hoàn tất
                           </span>
                         )}
@@ -529,7 +529,7 @@ function SystemReportsContent() {
                   key={preset}
                   type="button"
                   onClick={() => setAdminNote(preset)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-left text-[11px] text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  className="rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-left text-[11px] text-stone-600 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
                 >
                   + {preset}
                 </button>

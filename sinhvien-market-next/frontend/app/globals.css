@@ -4,16 +4,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens tông Xanh dương + Trắng (Clean Blue & White)
- * - Màu chính #2563eb (Blue 600), font Plus Jakarta Sans, bo góc 14px
- * - Màu theo chế độ sáng/tối dùng biến ngữ nghĩa (bg-bg, bg-surface, text-fg...)
+ * Design tokens tông "Hoa phượng" sáng (lấy ý tưởng từ app JTube, đổi sang nền sáng):
+ * - brand-*: đỏ cam hoa phượng, màu chính brand-600 #cc3b18 (chữ trắng trên nút đạt 4,99:1,
+ *   chữ brand-600 trên nền kem đạt 4,72:1 – đều qua chuẩn WCAG AA 4,5:1);
+ * - flame-*: cam vàng nắng hè, dùng cho dải chuyển màu brand → flame và điểm nhấn;
+ * - nền kem ấm, chữ nâu đậm, viền be; chữ không chân Plus Jakarta Sans cho cả trang;
+ * - KTX giữ tông xanh lá (emerald) để tách bạch với chợ.
+ * Màu theo chế độ sáng/tối dùng biến ngữ nghĩa (bg-bg, bg-surface, text-fg...).
  */
 @theme {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-light: #dbeafe;
-  --color-secondary: #0284c7;
-  --color-accent: #0ea5e9;
+  --color-brand-50: #fff5f0;
+  --color-brand-100: #ffe6db;
+  --color-brand-200: #ffcbb5;
+  --color-brand-300: #ffa585;
+  --color-brand-400: #fa7b52;
+  --color-brand-500: #ef5a2f;
+  --color-brand-600: #cc3b18;
+  --color-brand-700: #b13317;
+  --color-brand-800: #8f2b18;
+  --color-brand-900: #752818;
+  --color-brand-950: #40110a;
+
+  --color-flame-50: #fff8ec;
+  --color-flame-100: #ffeecb;
+  --color-flame-200: #ffdb92;
+  --color-flame-300: #ffc257;
+  --color-flame-400: #fea42b;
+  --color-flame-500: #f7850f;
+  --color-flame-600: #da6309;
+  --color-flame-700: #b5460b;
+  --color-flame-800: #923610;
+  --color-flame-900: #782e10;
+  --color-flame-950: #451504;
+
+  --color-primary: #cc3b18;
+  --color-primary-dark: #b13317;
+  --color-primary-light: #ffe6db;
+  --color-secondary: #da6309;
+  --color-accent: #f7850f;
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-danger: #ef4444;
@@ -34,11 +62,11 @@
   --radius-lg: 20px;
   --radius-xl: 24px;
 
-  --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-sm-p: 0 4px 16px rgba(37, 99, 235, 0.08);
-  --shadow-md-p: 0 8px 28px rgba(37, 99, 235, 0.14);
-  --shadow-lg-p: 0 18px 48px rgba(37, 99, 235, 0.18);
-  --shadow-glow: 0 0 36px rgba(37, 99, 235, 0.28);
+  --shadow-xs: 0 1px 3px rgba(60, 30, 20, 0.06), 0 1px 2px rgba(60, 30, 20, 0.04);
+  --shadow-sm-p: 0 4px 16px rgba(204,59,24, 0.08);
+  --shadow-md-p: 0 8px 28px rgba(204,59,24, 0.14);
+  --shadow-lg-p: 0 18px 48px rgba(204,59,24, 0.18);
+  --shadow-glow: 0 0 36px rgba(204,59,24, 0.28);
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
@@ -119,22 +147,24 @@
 }
 
 :root {
-  --sv-bg: #f8fafc;
+  /* Nền kem ấm thay cho trắng xanh: dịu mắt khi đọc lâu */
+  --sv-bg: #fbf8f5;
   --sv-surface: #ffffff;
-  --sv-surface-2: #f1f5f9;
-  --sv-fg: #0f172a;
-  --sv-muted: #64748b;
-  --sv-border: #e2e8f0;
+  --sv-surface-2: #f6f0eb;
+  --sv-fg: #2a2320;
+  --sv-muted: #76655e;
+  --sv-border: #ece3dc;
   color-scheme: light;
 }
 
+/* Chế độ tối (tùy chọn) dùng đúng bảng màu tối của JTube */
 .dark {
-  --sv-bg: #0f172a;
-  --sv-surface: #1e293b;
-  --sv-surface-2: #334155;
-  --sv-fg: #f8fafc;
-  --sv-muted: #94a3b8;
-  --sv-border: #334155;
+  --sv-bg: #211e1d;
+  --sv-surface: #2a2624;
+  --sv-surface-2: #332e2b;
+  --sv-fg: #f4ece6;
+  --sv-muted: #b5a69f;
+  --sv-border: #3d3633;
   color-scheme: dark;
 }
 
@@ -144,9 +174,276 @@ body {
 }
 
 body {
-  background: var(--sv-bg);
+  background:
+    radial-gradient(900px 520px at 92% -8%, rgba(239, 90, 47, 0.07), transparent 60%),
+    radial-gradient(700px 480px at -6% 104%, rgba(247, 133, 15, 0.05), transparent 60%),
+    var(--sv-bg);
+  background-attachment: fixed;
   color: var(--sv-fg);
   font-family: var(--font-sans);
+}
+
+/* Thanh chỉ báo mục đang chọn trên menu (giống vạch sáng ở thanh bên JTube) */
+.svm-nav-active {
+  position: relative;
+}
+.svm-nav-active::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -15px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-brand-600);
+  box-shadow: 0 2px 10px rgba(239, 90, 47, 0.55);
+  transform-origin: center;
+  /* Vạch "mọc" ra từ giữa khi chuyển sang mục mới */
+  animation: svm-bar-in 380ms var(--ease-out-expo) both;
+}
+
+/*
+ * ===== Chuyển động =====
+ * Nguyên tắc: chỉ động khi có ý nghĩa (phản hồi, trạng thái, thứ tự), dùng transform/opacity,
+ * dừng khi khuất màn hình, và có đường lui khi người dùng bật "giảm chuyển động".
+ */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes svm-bar-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes svm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes svm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Thẻ đứng yên khi rê chuột (không trượt khỏi con trỏ), ảnh bên trong phóng nhẹ, viền ửng phượng */
+.svm-lift {
+  transition:
+    box-shadow 0.35s var(--ease-out-expo),
+    border-color 0.35s;
+}
+.svm-lift:hover,
+.svm-lift:focus-within {
+  border-color: rgba(239, 90, 47, 0.4);
+  box-shadow:
+    0 18px 40px -22px rgba(90, 40, 20, 0.35),
+    0 12px 36px -20px rgba(239, 90, 47, 0.5);
+}
+.svm-lift img {
+  transition: scale 0.6s var(--ease-out-expo);
+}
+.svm-lift:hover img,
+.svm-lift:focus-within img {
+  scale: 1.05;
+}
+
+/* Danh sách hiện lần lượt từng thẻ; tổng độ trễ tối đa 320 ms để không bắt người dùng chờ */
+.svm-stagger > * {
+  animation: svm-rise 480ms var(--ease-out-expo) both;
+}
+.svm-stagger > :nth-child(2) { animation-delay: 40ms; }
+.svm-stagger > :nth-child(3) { animation-delay: 80ms; }
+.svm-stagger > :nth-child(4) { animation-delay: 120ms; }
+.svm-stagger > :nth-child(5) { animation-delay: 160ms; }
+.svm-stagger > :nth-child(6) { animation-delay: 200ms; }
+.svm-stagger > :nth-child(7) { animation-delay: 240ms; }
+.svm-stagger > :nth-child(8) { animation-delay: 280ms; }
+.svm-stagger > :nth-child(n + 9) { animation-delay: 320ms; }
+
+/* Chip "Cư dân KTX / Ngoài KTX" trên thanh menu sáng lên 2 nhịp ở lần đầu vào web */
+.svm-chip-hello {
+  animation: svm-chip-glow 1.2s ease-out 0.5s 2 both;
+}
+@keyframes svm-chip-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  75%,
+  100% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, currentColor 0%, transparent);
+  }
+}
+
+/* Hoa phượng rơi ở đầu trang chủ: cánh hoa rơi (lớp ngoài) và đung đưa (lớp trong) */
+.svm-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  /* Không cho cánh hoa bay qua chữ: điện thoại chỉ hiện ở hai mép, máy tính chỉ hiện ở nửa bên phải */
+  mask-image: linear-gradient(90deg, #000 0 7%, transparent 13% 87%, #000 93%);
+}
+@media (min-width: 1024px) {
+  .svm-petals {
+    mask-image: linear-gradient(90deg, transparent 0 47%, #000 53%);
+  }
+}
+.svm-petal {
+  position: absolute;
+  top: -48px;
+  left: var(--x);
+  animation: svm-petal-fall var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+.svm-petal > svg {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--o);
+  animation: svm-petal-sway calc(var(--dur) / 3) ease-in-out var(--delay) infinite alternate;
+}
+.svm-petals[data-paused="true"] .svm-petal,
+.svm-petals[data-paused="true"] .svm-petal > svg {
+  animation-play-state: paused;
+}
+@keyframes svm-petal-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 820px, 0);
+  }
+}
+@keyframes svm-petal-sway {
+  from {
+    transform: translateX(-14px) rotate(calc(var(--spin) * -1));
+  }
+  to {
+    transform: translateX(14px) rotate(var(--spin));
+  }
+}
+
+/* Vệt sáng quét qua ảnh trong lúc AI đang đọc ảnh để định giá */
+.svm-scan {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.svm-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 100% 12px,
+    linear-gradient(180deg, rgba(204, 59, 24, 0.05), rgba(204, 59, 24, 0.22));
+}
+.svm-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -38%;
+  height: 38%;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(247, 133, 15, 0.28) 70%,
+    rgba(255, 222, 186, 0.95) 97%,
+    transparent
+  );
+  border-bottom: 2px solid #fa7b52;
+  box-shadow: 0 8px 18px -4px rgba(239, 90, 47, 0.7);
+  animation: svm-scan-sweep 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes svm-scan-sweep {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(363%);
+  }
+}
+
+/* Kết quả định giá: 3 bước hiện lần lượt, dấu tích "bật" lên sau khi dòng hiện */
+.svm-steps-in > li {
+  animation: svm-rise 420ms var(--ease-out-expo) both;
+}
+.svm-steps-in > li > svg {
+  animation: svm-pop 380ms var(--ease-out-expo) both;
+}
+.svm-steps-in > li:nth-child(1) > svg { animation-delay: 140ms; }
+.svm-steps-in > li:nth-child(2) { animation-delay: 160ms; }
+.svm-steps-in > li:nth-child(2) > svg { animation-delay: 300ms; }
+.svm-steps-in > li:nth-child(3) { animation-delay: 320ms; }
+.svm-steps-in > li:nth-child(3) > svg { animation-delay: 460ms; }
+
+.svm-rise-in {
+  animation: svm-rise 420ms var(--ease-out-expo) both;
+}
+
+/* Biểu tượng mặt trời/mặt trăng xoay vào chỗ khi đổi giao diện */
+.svm-icon-swap {
+  animation: svm-icon-in 420ms var(--ease-out-expo) both;
+}
+@keyframes svm-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Đổi sáng/tối: giao diện mới lan ra thành vòng tròn từ nút bấm (ThemeToggle gọi startViewTransition) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Thanh cuộn mảnh, ửng màu phượng khi rê chuột */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(118, 101, 94, 0.25);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(239, 90, 47, 0.5);
+}
+
+::selection {
+  background: rgba(239, 90, 47, 0.2);
 }
 
 /* Focus rõ ràng cho điều hướng bằng bàn phím (trừ input đã có viền focus-within riêng) */
@@ -168,6 +465,27 @@ select:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* Bỏ hẳn phần trang trí chuyển động liên tục */
+  .svm-petals,
+  .svm-scan::after {
+    display: none;
+  }
+  /* Giữ phản hồi có ý nghĩa nhưng chỉ mờ dần, không di chuyển */
+  .svm-steps-in > li,
+  .svm-rise-in {
+    animation: svm-fade 180ms ease-out both !important;
+  }
+  .svm-scan::before {
+    animation: svm-fade 900ms ease-in-out infinite alternate !important;
+  }
+}
+@keyframes svm-fade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -233,7 +551,7 @@ select:focus-visible {
 }
 .svm-map-button {
   border-radius: 999px;
-  background: #2563eb;
+  background: #cc3b18;
   padding: 4px 10px;
   color: #fff;
   font-weight: 700;

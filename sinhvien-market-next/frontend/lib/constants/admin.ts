@@ -85,7 +85,7 @@ export const PRODUCT_STATUS_MAP: Record<
   },
   sold: {
     label: "Đã bán",
-    badgeClass: "bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300",
+    badgeClass: "bg-gray-100 text-gray-600 dark:bg-stone-700 dark:text-stone-300",
   },
   cancelled: {
     label: "Đã từ chối",
@@ -99,7 +99,7 @@ export const PRODUCT_TYPE_MAP: Record<
 > = {
   sale: {
     label: "💰 Bán",
-    badgeClass: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+    badgeClass: "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300",
   },
   exchange: {
     label: "🔄 Trao đổi",
@@ -141,7 +141,7 @@ export const AUDIT_ACTION_LABELS: Record<
   },
   create_category: {
     label: "➕ Tạo danh mục",
-    badgeClass: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+    badgeClass: "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300",
   },
   update_category: {
     label: "✏️ Sửa danh mục",
@@ -157,7 +157,7 @@ export const AUDIT_ACTION_LABELS: Record<
   },
   ignore_report: {
     label: "⏭️ Bỏ qua tố cáo",
-    badgeClass: "bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300",
+    badgeClass: "bg-gray-100 text-gray-600 dark:bg-stone-700 dark:text-stone-300",
   },
   toggle_rating: {
     label: "⭐ Ẩn/Hiện đánh giá",
@@ -165,7 +165,7 @@ export const AUDIT_ACTION_LABELS: Record<
   },
   create_banner: {
     label: "🖼️ Thêm banner",
-    badgeClass: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+    badgeClass: "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300",
   },
   update_banner: {
     label: "✏️ Sửa banner",
@@ -173,7 +173,7 @@ export const AUDIT_ACTION_LABELS: Record<
   },
   toggle_banner: {
     label: "👁️ Ẩn/Hiện banner",
-    badgeClass: "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
+    badgeClass: "bg-flame-100 text-flame-700 dark:bg-flame-500/20 dark:text-flame-300",
   },
   delete_banner: {
     label: "🗑️ Xóa banner",
@@ -181,7 +181,7 @@ export const AUDIT_ACTION_LABELS: Record<
   },
   create_giveaway: {
     label: "🎁 Tạo Giveaway",
-    badgeClass: "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
+    badgeClass: "bg-flame-100 text-flame-700 dark:bg-flame-500/20 dark:text-flame-300",
   },
   spin_giveaway: {
     label: "🎰 Quay số Giveaway",

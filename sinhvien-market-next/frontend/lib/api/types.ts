@@ -6,6 +6,20 @@ export interface AuthUser {
   email: string;
   role: Role;
   roles?: string[];
+  /** Students only: from the bed the dormitory office assigned (null for admins). */
+  residence?: ResidenceStatus | null;
+}
+
+/**
+ * resident = an active bed covers today; pending = application waiting for a bed;
+ * outside = neither. Room and end date are only sent for the user's own status.
+ */
+export interface ResidenceStatus {
+  status: "resident" | "pending" | "outside";
+  buildingName: string | null;
+  buildingCode: string | null;
+  roomNumber: string | null;
+  until: string | null;
 }
 
 export interface LockInfo {

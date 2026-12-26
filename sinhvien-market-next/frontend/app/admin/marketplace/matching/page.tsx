@@ -16,7 +16,7 @@ import { FALLBACK_REASON_LABEL } from "@/lib/api/smart-search";
 import { cn } from "@/lib/cn";
 
 const CARD =
-  "rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900";
+  "rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900";
 
 const VARIANT_NOTE: Record<string, string> = {
   legacy: "Mô hình cũ của trang Ghép nối: băm từ khóa + cosine.",

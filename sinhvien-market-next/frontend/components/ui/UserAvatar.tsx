@@ -86,7 +86,7 @@ export function UserAvatar({
     <span
       aria-hidden="true"
       data-testid="user-avatar"
-      className={`${base} inline-flex items-center justify-center bg-linear-to-br from-blue-600 to-sky-500 font-extrabold text-white`}
+      className={`${base} inline-flex items-center justify-center bg-linear-to-br from-brand-600 to-flame-500 font-extrabold text-white`}
     >
       {initial}
     </span>

@@ -164,7 +164,7 @@ export default function LoginPage() {
 
       <RecentAccounts onSelect={handleSelectRecentAccount} />
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+      <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         <Input
           id="email"
           type="email"

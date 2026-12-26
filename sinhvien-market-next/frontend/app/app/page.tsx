@@ -31,14 +31,14 @@ const FEATURES = [
 function AppPageContent() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 py-6">
-      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-violet-600 p-8 text-white shadow-lg">
+      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-violet-600 p-8 text-white shadow-lg">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
               <Smartphone className="h-3.5 w-3.5" /> Ứng dụng Android
             </p>
             <h1 className="mt-3 text-3xl font-black">SinhVienMarket trên điện thoại</h1>
-            <p className="mt-2 text-sm leading-6 text-blue-50">
+            <p className="mt-2 text-sm leading-6 text-brand-50">
               Dùng chung tài khoản, tin đăng, tin nhắn và đơn hàng với website. Mua bán đồ cũ trong KTX nhanh như các
               ứng dụng thương mại điện tử quen thuộc.
             </p>
@@ -48,11 +48,11 @@ function AppPageContent() {
               href={APK_PATH}
               download
               data-testid="app-download"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 font-extrabold text-blue-700 shadow hover:bg-blue-50"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 font-extrabold text-brand-700 shadow hover:bg-brand-50"
             >
               <Download className="h-5 w-5" /> Tải file APK
             </a>
-            <span className="text-center text-xs text-blue-100">Android 7.0 trở lên</span>
+            <span className="text-center text-xs text-brand-100">Android 7.0 trở lên</span>
           </div>
         </div>
       </section>

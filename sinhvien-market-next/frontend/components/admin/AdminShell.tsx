@@ -336,7 +336,7 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
     </>
   ) : (
     <>
-      Admin<span className="text-sky-300">Panel</span>
+      Admin<span className="text-flame-300">Panel</span>
     </>
   );
   const brandSub = ktxConsole ? "Cổng cán bộ ký túc xá" : "SinhVienMarket";
@@ -364,14 +364,14 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
                 className={cn(
                   "mb-0.5 flex items-center gap-3 rounded-[10px] px-3.5 py-2.5 text-[13.5px] font-semibold no-underline transition-all",
                   active
-                    ? "border border-blue-400/35 bg-gradient-to-br from-blue-600/40 to-sky-500/25 text-white shadow-[0_2px_12px_rgba(37,99,235,0.25)]"
-                    : "text-blue-100/70 hover:translate-x-0.5 hover:bg-white/[0.1] hover:text-white",
+                    ? "border border-brand-400/35 bg-gradient-to-br from-brand-600/40 to-flame-500/25 text-white shadow-[0_2px_12px_rgba(204,59,24,0.25)]"
+                    : "text-brand-100/70 hover:translate-x-0.5 hover:bg-white/[0.1] hover:text-white",
                 )}
               >
                 <Icon
                   className={cn(
                     "h-4 w-4 shrink-0",
-                    active ? "text-sky-300" : "text-blue-200/65",
+                    active ? "text-flame-300" : "text-brand-200/65",
                   )}
                   aria-hidden="true"
                 />
@@ -401,7 +401,7 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
             className="flex shrink-0 items-center gap-3 border-b border-white/[0.08] px-5 py-5 no-underline"
           >
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-br from-blue-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(37,99,235,0.45)]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-br from-brand-500 to-flame-500 text-white shadow-[0_4px_12px_rgba(204,59,24,0.45)]"
             >
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
@@ -409,7 +409,7 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
               <div className="text-base font-black text-white" data-testid="admin-brand">
                 {brandTitle}
               </div>
-              <div className="text-[11px] font-bold tracking-wider text-blue-200/50 uppercase">
+              <div className="text-[11px] font-bold tracking-wider text-brand-200/50 uppercase">
                 {brandSub}
               </div>
             </div>
@@ -461,7 +461,7 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
               className="flex items-center gap-3 no-underline"
             >
               <div
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-br from-blue-500 to-sky-500 text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-br from-brand-500 to-flame-500 text-white"
               >
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </div>
@@ -493,7 +493,7 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
               </button>
 
               <h1 className="m-0 flex items-center gap-2 text-lg font-extrabold text-fg">
-                <span className="inline-block h-5 w-1 shrink-0 rounded-full bg-gradient-to-b from-blue-600 to-sky-500" />
+                <span className="inline-block h-5 w-1 shrink-0 rounded-full bg-gradient-to-b from-brand-600 to-flame-500" />
                 {title}
               </h1>
             </div>
@@ -553,7 +553,7 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
                 "border-red-200 bg-red-50 text-red-800 dark:border-red-700 dark:bg-red-900/40 dark:text-red-200",
               warning:
                 "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-900/40 dark:text-amber-200",
-              info: "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-700 dark:bg-blue-900/40 dark:text-blue-200",
+              info: "border-brand-200 bg-brand-50 text-brand-800 dark:border-brand-700 dark:bg-brand-900/40 dark:text-brand-200",
             };
             return (
               <div
@@ -574,7 +574,7 @@ export function AdminShell({ title, children, onResetMock }: AdminShellProps) {
                   <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
                 )}
                 {toast.variant === "info" && (
-                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-500" />
+                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />
                 )}
                 <span className="flex-1 text-sm leading-relaxed font-semibold">
                   {toast.message}

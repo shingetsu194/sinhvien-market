@@ -4,11 +4,14 @@ int? _int(dynamic v) => v == null ? null : (v is int ? v : int.tryParse('$v'));
 double _double(dynamic v) => v is num ? v.toDouble() : double.tryParse('$v') ?? 0;
 String _str(dynamic v) => v == null ? '' : '$v';
 bool _bool(dynamic v) => v == true || v == 1 || v == '1';
+String? _strOrNull(dynamic v) => v == null || '$v'.isEmpty ? null : '$v';
+/// null when the API did not send the field (older server), so the UI shows no badge at all.
+bool? _boolOrNull(Map<String, dynamic> j, String key) => j.containsKey(key) ? _bool(j[key]) : null;
 List<T> _list<T>(dynamic v, T Function(Map<String, dynamic>) f) =>
     v is List ? v.whereType<Map>().map((e) => f(Map<String, dynamic>.from(e))).toList() : <T>[];
 
 class AppUser {
-  AppUser({required this.id, required this.name, required this.email, required this.role, required this.roles});
+  AppUser({required this.id, required this.name, required this.email, required this.role, required this.roles, this.residence});
 
   factory AppUser.fromJson(Map<String, dynamic> j) => AppUser(
         id: _int(j['id']) ?? 0,
@@ -16,6 +19,7 @@ class AppUser {
         email: _str(j['email']),
         role: _str(j['role']),
         roles: (j['roles'] is List) ? List<String>.from((j['roles'] as List).map((e) => '$e')) : const [],
+        residence: j['residence'] is Map ? Residence.fromJson(Map<String, dynamic>.from(j['residence'] as Map)) : null,
       );
 
   final int id;
@@ -23,6 +27,27 @@ class AppUser {
   final String email;
   final String role;
   final List<String> roles;
+  /// Students only: from the bed the dormitory office assigned, not from the address typed in the profile.
+  final Residence? residence;
+}
+
+/// "Cư dân KTX" / "Chờ xếp phòng" / "Ngoài KTX" of the signed-in student.
+class Residence {
+  Residence({required this.status, this.buildingName, this.buildingCode, this.roomNumber, this.until});
+
+  factory Residence.fromJson(Map<String, dynamic> j) => Residence(
+        status: _str(j['status']).isEmpty ? 'outside' : _str(j['status']),
+        buildingName: _strOrNull(j['buildingName']),
+        buildingCode: _strOrNull(j['buildingCode']),
+        roomNumber: _strOrNull(j['roomNumber']),
+        until: _strOrNull(j['until']),
+      );
+
+  final String status; // resident | pending | outside
+  final String? buildingName;
+  final String? buildingCode;
+  final String? roomNumber;
+  final String? until; // yyyy-mm-dd
 }
 
 class Category {
@@ -55,6 +80,8 @@ class Product {
     required this.description,
     this.nextDropInSeconds,
     this.floorPrice,
+    this.sellerResident,
+    this.sellerBuilding,
   });
 
   factory Product.fromJson(Map<String, dynamic> j) {
@@ -77,6 +104,8 @@ class Product {
       description: _str(j['description']),
       nextDropInSeconds: _int(auction?['nextDropInSeconds']),
       floorPrice: _int(auction?['floorPrice']),
+      sellerResident: _boolOrNull(j, 'sellerResident'),
+      sellerBuilding: _strOrNull(j['sellerBuilding']),
     );
   }
 
@@ -97,6 +126,9 @@ class Product {
   final String description;
   final int? nextDropInSeconds;
   final int? floorPrice;
+  /// Seller lives in the dormitory now (active bed); null when unknown.
+  final bool? sellerResident;
+  final String? sellerBuilding;
 
   /// Price to show: the live Dutch-auction price for auctions, nothing for exchanges.
   int? get shownPrice => type == 'auction' ? (currentPrice ?? price) : (type == 'exchange' ? null : price);
@@ -175,6 +207,8 @@ class Conversation {
     required this.lastMessage,
     required this.updatedAt,
     required this.unreadCount,
+    this.otherUserResident,
+    this.otherUserBuilding,
   });
 
   factory Conversation.fromJson(Map<String, dynamic> j) => Conversation(
@@ -186,6 +220,8 @@ class Conversation {
         lastMessage: _str(j['lastMessage']),
         updatedAt: _str(j['updatedAt']),
         unreadCount: _int(j['unreadCount']) ?? 0,
+        otherUserResident: _boolOrNull(j, 'otherUserResident'),
+        otherUserBuilding: _strOrNull(j['otherUserBuilding']),
       );
 
   final int id;
@@ -196,6 +232,8 @@ class Conversation {
   final String lastMessage;
   final String updatedAt;
   final int unreadCount;
+  final bool? otherUserResident;
+  final String? otherUserBuilding;
 }
 
 class ChatMessage {

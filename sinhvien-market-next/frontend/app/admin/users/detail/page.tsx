@@ -44,7 +44,7 @@ const REPORT_STATUS: Record<ReportStatus, { label: string; cls: string }> = {
   },
   ignored: {
     label: "Bỏ qua",
-    cls: "bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300",
+    cls: "bg-gray-100 text-gray-600 dark:bg-stone-700 dark:text-stone-300",
   },
 };
 
@@ -108,7 +108,7 @@ function SectionCard({
         )}
       >
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-sky-500 text-white">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-flame-500 text-white">
             {icon}
           </div>
           {title}
@@ -201,7 +201,7 @@ function DetailContent() {
 
       <div className="flex flex-col items-start gap-6 lg:flex-row">
         <div className="flex w-full shrink-0 flex-col gap-5 lg:w-[320px]">
-          <div className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[20px] bg-gradient-to-br from-blue-600 to-sky-600 p-6 text-center text-white shadow-[0_12px_32px_rgba(99,102,241,0.25)]">
+          <div className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[20px] bg-gradient-to-br from-brand-600 to-flame-600 p-6 text-center text-white shadow-[0_12px_32px_rgba(99,102,241,0.25)]">
             <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
             <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
             <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white/40 bg-white/20 text-3xl font-black shadow-lg">
@@ -246,7 +246,7 @@ function DetailContent() {
                     Admin
                   </span>
                 ) : (
-                  <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+                  <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
                     Sinh viên
                   </span>
                 )}
@@ -265,7 +265,7 @@ function DetailContent() {
               <InfoRow label="Số gậy">{p.strikeCount}/3</InfoRow>
               <InfoRow label="Xác thực email">
                 {p.isVerified ? (
-                  <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+                  <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
                     Đã xác thực
                   </span>
                 ) : (
@@ -365,7 +365,7 @@ function DetailContent() {
                             {PRODUCT_TYPE_MAP[prod.type].label}
                           </span>
                         </td>
-                        <td className="px-4 py-3 font-black whitespace-nowrap text-blue-600 dark:text-blue-300">
+                        <td className="px-4 py-3 font-black whitespace-nowrap text-brand-600 dark:text-brand-300">
                           {formatVnd(prod.price)}
                         </td>
                         <td className="px-4 py-3 whitespace-nowrap">
@@ -416,11 +416,11 @@ function DetailContent() {
                         </td>
                         <td className="px-4 py-3 whitespace-nowrap">
                           {tx.buyerId === p.id ? (
-                            <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+                            <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
                               🛍️ Người mua
                             </span>
                           ) : (
-                            <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">
+                            <span className="rounded-full bg-flame-100 px-2.5 py-0.5 text-[11px] font-bold text-flame-700 dark:bg-flame-500/20 dark:text-flame-300">
                               🏷️ Người bán
                             </span>
                           )}

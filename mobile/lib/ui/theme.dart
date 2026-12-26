@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Brand colours of the website (blue) with a Shopee-like orange for prices and "Mua ngay".
+/// Brand colours of the website ("hoa phượng" red-orange, cream background) with orange for prices and "Mua ngay".
 class Brand {
   Brand._();
 
-  static const Color primary = Color(0xFF2563EB);
+  static const Color primary = Color(0xFFCC3B18);
   static const Color price = Color(0xFFEE4D2D);
   static const Color buy = Color(0xFFF97316);
   static const Color safe = Color(0xFF059669);
   static const Color building = Color(0xFF7C3AED);
-  static const Color background = Color(0xFFF5F6F8);
+  static const Color background = Color(0xFFFBF8F5);
 }
 
 ThemeData buildTheme() {

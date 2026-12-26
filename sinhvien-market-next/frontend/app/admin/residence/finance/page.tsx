@@ -37,7 +37,7 @@ const INVOICE_STATUS_VI: Record<string, { label: string; cls: string }> = {
   },
   partial: {
     label: "Đã đóng một phần",
-    cls: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300",
+    cls: "bg-flame-50 text-flame-700 border-flame-200 dark:bg-flame-500/15 dark:text-flame-300",
   },
   paid: {
     label: "Đã tất toán",
@@ -45,7 +45,7 @@ const INVOICE_STATUS_VI: Record<string, { label: string; cls: string }> = {
   },
   void: {
     label: "Đã hủy",
-    cls: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-500/15 dark:text-slate-300",
+    cls: "bg-stone-100 text-stone-600 border-stone-200 dark:bg-stone-500/15 dark:text-stone-300",
   },
 };
 
@@ -245,11 +245,11 @@ function FinanceAdminContent() {
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
         <form
           onSubmit={submitCategory}
-          className="flex flex-col justify-between gap-4 rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border"
+          className="flex flex-col justify-between gap-4 rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border"
         >
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
                 <Tags className="h-5 w-5" />
               </div>
               <div>
@@ -297,7 +297,7 @@ function FinanceAdminContent() {
               {categories.map((category) => (
                 <li
                   key={category.id}
-                  className="rounded-lg border border-blue-100 bg-blue-50/60 px-2.5 py-1 font-bold text-blue-700 dark:border-border dark:bg-surface-2 dark:text-sky-300"
+                  className="rounded-lg border border-brand-100 bg-brand-50/60 px-2.5 py-1 font-bold text-brand-700 dark:border-border dark:bg-surface-2 dark:text-flame-300"
                 >
                   {category.name}
                 </li>
@@ -308,10 +308,10 @@ function FinanceAdminContent() {
 
         <form
           onSubmit={submitInvoice}
-          className="grid gap-3.5 rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs sm:grid-cols-2 dark:border-border"
+          className="grid gap-3.5 rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs sm:grid-cols-2 dark:border-border"
         >
           <div className="flex items-center gap-2.5 sm:col-span-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
               <FilePlus2 className="h-5 w-5" />
             </div>
             <div>
@@ -418,10 +418,10 @@ function FinanceAdminContent() {
         </form>
       </div>
 
-      <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+      <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
               <CreditCard className="h-5 w-5" />
             </div>
             <div>
@@ -435,7 +435,7 @@ function FinanceAdminContent() {
           </div>
           <Link
             href="/admin/residence"
-            className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100 dark:border-border dark:bg-surface-2 dark:text-sky-300"
+            className="rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-2 text-xs font-bold text-brand-700 transition hover:bg-brand-100 dark:border-border dark:bg-surface-2 dark:text-flame-300"
           >
             Quản lý lưu trú
           </Link>
@@ -500,16 +500,16 @@ function FinanceAdminContent() {
         {invoices.map((invoice) => {
           const st = INVOICE_STATUS_VI[invoice.status] ?? {
             label: invoice.status,
-            cls: "bg-blue-50 text-blue-700 border-blue-200",
+            cls: "bg-brand-50 text-brand-700 border-brand-200",
           };
           return (
             <article
               key={invoice.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-surface p-5 text-sm shadow-xs dark:border-border"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-100 bg-surface p-5 text-sm shadow-xs dark:border-border"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-blue-50 px-2.5 py-1 font-mono text-xs font-extrabold text-blue-700 dark:bg-blue-500/15 dark:text-sky-300">
+                  <span className="rounded-lg bg-brand-50 px-2.5 py-1 font-mono text-xs font-extrabold text-brand-700 dark:bg-brand-500/15 dark:text-flame-300">
                     {invoice.invoiceNumber}
                   </span>
                   <span

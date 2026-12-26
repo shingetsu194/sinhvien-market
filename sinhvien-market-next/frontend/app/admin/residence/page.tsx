@@ -29,7 +29,7 @@ const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
   },
   under_review: {
     label: "Đang thẩm định",
-    cls: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300",
+    cls: "bg-flame-50 text-flame-700 border-flame-200 dark:bg-flame-500/15 dark:text-flame-300",
   },
   approved: {
     label: "Đã duyệt",
@@ -163,7 +163,7 @@ function ResidenceReviewContent() {
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2 text-xs font-bold">
-          <span className="rounded-xl border border-blue-100 bg-surface px-3.5 py-2 text-fg">
+          <span className="rounded-xl border border-brand-100 bg-surface px-3.5 py-2 text-fg">
             Tổng hồ sơ: <strong className="text-primary">{applications.length}</strong>
           </span>
           <span className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300">
@@ -207,7 +207,7 @@ function ResidenceReviewContent() {
       {user?.role === "admin" && roles.length > 0 && (
         <form
           onSubmit={assignRole}
-          className="mb-6 grid gap-3 rounded-2xl border border-blue-100 bg-surface p-5 shadow-xs sm:grid-cols-[1fr_1fr_auto] sm:items-end dark:border-border"
+          className="mb-6 grid gap-3 rounded-2xl border border-brand-100 bg-surface p-5 shadow-xs sm:grid-cols-[1fr_1fr_auto] sm:items-end dark:border-border"
         >
           <label className="text-xs font-bold text-fg">
             ID tài khoản cần phân quyền KTX
@@ -240,7 +240,7 @@ function ResidenceReviewContent() {
           </label>
           <button
             disabled={busyId === -1}
-            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-blue-50 px-4 py-2.5 text-sm font-extrabold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50 dark:bg-blue-500/15 dark:text-sky-300"
+            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-brand-50 px-4 py-2.5 text-sm font-extrabold text-brand-700 transition hover:bg-brand-100 disabled:opacity-50 dark:bg-brand-500/15 dark:text-flame-300"
           >
             <UserPlus className="h-4 w-4" />
             {busyId === -1 ? "Đang cấp…" : "Cấp vai trò"}
@@ -273,17 +273,17 @@ function ResidenceReviewContent() {
             );
             const badge = STATUS_BADGE[application.status] ?? {
               label: application.status,
-              cls: "bg-blue-50 text-blue-700 border-blue-200",
+              cls: "bg-brand-50 text-brand-700 border-brand-200",
             };
             return (
               <article
                 key={application.id}
-                className="rounded-2xl border border-blue-100 bg-surface p-5 shadow-xs sm:p-6 dark:border-border"
+                className="rounded-2xl border border-brand-100 bg-surface p-5 shadow-xs sm:p-6 dark:border-border"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg bg-blue-50 px-2.5 py-1 font-mono text-xs font-extrabold text-blue-700 dark:bg-blue-500/15 dark:text-sky-300">
+                      <span className="rounded-lg bg-brand-50 px-2.5 py-1 font-mono text-xs font-extrabold text-brand-700 dark:bg-brand-500/15 dark:text-flame-300">
                         {application.applicationNumber}
                       </span>
                       <span
@@ -332,7 +332,7 @@ function ResidenceReviewContent() {
                     </p>
                   )}
                   {application.contractNumber && (
-                    <p className="inline-flex items-center gap-1.5 font-bold text-blue-700 sm:col-span-2 dark:text-sky-300">
+                    <p className="inline-flex items-center gap-1.5 font-bold text-brand-700 sm:col-span-2 dark:text-flame-300">
                       <FileText className="h-4 w-4" />
                       Hợp đồng: {application.contractNumber} (
                       {CONTRACT_STATUS_VI[application.contractStatus ?? ""] ?? application.contractStatus})
@@ -366,7 +366,7 @@ function ResidenceReviewContent() {
                           onClick={() =>
                             void decide(application, "under_review")
                           }
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-extrabold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-sky-300"
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100 disabled:opacity-50 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-flame-300"
                         >
                           <Clock3 className="h-3.5 w-3.5" />
                           Tiếp nhận

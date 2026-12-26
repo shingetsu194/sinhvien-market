@@ -94,39 +94,39 @@ export default function AdminLoginPage() {
 
   return (
     <div
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br from-blue-50 via-white to-sky-100 px-4 py-8 text-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950 dark:text-slate-100"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br from-brand-50 via-white to-flame-100 px-4 py-8 text-stone-900 dark:from-stone-950 dark:via-stone-900 dark:to-brand-950 dark:text-stone-100"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -right-32 h-[460px] w-[460px] rounded-full bg-blue-400/15 blur-[90px]"
+        className="pointer-events-none absolute -top-32 -right-32 h-[460px] w-[460px] rounded-full bg-brand-400/15 blur-[90px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-32 h-[420px] w-[420px] rounded-full bg-sky-400/15 blur-[90px]"
+        className="pointer-events-none absolute -bottom-32 -left-32 h-[420px] w-[420px] rounded-full bg-flame-400/15 blur-[90px]"
       />
 
       <main
-        className="relative z-10 w-full max-w-md rounded-2xl border border-blue-100 bg-white/95 p-6 shadow-[0_24px_64px_rgba(37,99,235,0.12)] backdrop-blur-2xl animate-slide-up sm:p-8 dark:border-slate-800 dark:bg-slate-900/90"
+        className="relative z-10 w-full max-w-md rounded-2xl border border-brand-100 bg-white/95 p-6 shadow-[0_24px_64px_rgba(204,59,24,0.12)] backdrop-blur-2xl animate-slide-up sm:p-8 dark:border-stone-800 dark:bg-stone-900/90"
       >
         <div className="mb-6 text-center">
           <div className="mb-1 flex items-center justify-center gap-3">
             <div
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-field bg-linear-to-br from-blue-600 to-sky-500 text-white shadow-md-p"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-field bg-linear-to-br from-brand-600 to-flame-500 text-white shadow-md-p"
             >
               <ShieldAlert className="h-6 w-6" />
             </div>
             <div className="text-left">
-              <h1 className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-                Admin<span className="text-blue-600 dark:text-sky-400">Panel</span>
+              <h1 className="text-xl font-black tracking-tight text-stone-900 dark:text-white">
+                Admin<span className="text-brand-600 dark:text-flame-400">Panel</span>
               </h1>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
                 SinhVienMarket
               </p>
             </div>
           </div>
 
-          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-sky-300">
+          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-xs font-bold text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-flame-300">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             Yêu cầu xác thực
           </span>
@@ -146,7 +146,7 @@ export default function AdminLoginPage() {
           </Alert>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+        <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           <Input
             id="email"
             type="email"
@@ -186,8 +186,8 @@ export default function AdminLoginPage() {
           </div>
         </form>
 
-        <div className="mt-5 flex items-center gap-2.5 rounded-field border border-blue-100 bg-blue-50/70 px-3.5 py-3 text-xs font-medium text-blue-800 dark:border-blue-800/50 dark:bg-blue-950/40 dark:text-sky-200">
-          <Lock className="h-4 w-4 shrink-0 text-blue-600 dark:text-sky-400" aria-hidden="true" />
+        <div className="mt-5 flex items-center gap-2.5 rounded-field border border-brand-100 bg-brand-50/70 px-3.5 py-3 text-xs font-medium text-brand-800 dark:border-brand-800/50 dark:bg-brand-950/40 dark:text-flame-200">
+          <Lock className="h-4 w-4 shrink-0 text-brand-600 dark:text-flame-400" aria-hidden="true" />
           <span>
             Hệ thống bảo mật theo dõi mọi lần đăng nhập. Tối đa 5 lần sai / 15
             phút.
@@ -197,7 +197,7 @@ export default function AdminLoginPage() {
         <div className="mt-5 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 transition-colors hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400"
+            className="inline-flex items-center gap-1 text-xs font-bold text-stone-500 transition-colors hover:text-brand-600 dark:text-stone-400 dark:hover:text-flame-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Về trang chủ

@@ -7,6 +7,7 @@ import '../api/services.dart';
 import '../state/session.dart';
 import '../ui/format.dart';
 import '../ui/theme.dart';
+import '../ui/residence_badge.dart';
 import '../ui/widgets.dart';
 
 /// Danh sách hội thoại (same conversations as the web chat).
@@ -66,7 +67,15 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                 child: Text(c.otherUserName.isEmpty ? '?' : c.otherUserName.characters.first.toUpperCase(),
                                     style: const TextStyle(color: Brand.primary, fontWeight: FontWeight.w700)),
                               ),
-                              title: Text(c.otherUserName, style: TextStyle(fontWeight: c.unreadCount > 0 ? FontWeight.w800 : FontWeight.w500)),
+                              title: Row(children: [
+                                Flexible(
+                                  child: Text(c.otherUserName,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(fontWeight: c.unreadCount > 0 ? FontWeight.w800 : FontWeight.w500)),
+                                ),
+                                const SizedBox(width: 6),
+                                ResidentBadge(resident: c.otherUserResident, building: c.otherUserBuilding, dense: true),
+                              ]),
                               subtitle: Text(
                                 '${c.productTitle} · ${c.lastMessage.isEmpty ? 'Chưa có tin nhắn' : c.lastMessage}',
                                 maxLines: 1,
@@ -185,7 +194,11 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(c.otherUserName, style: const TextStyle(fontSize: 16)),
+          Row(children: [
+            Flexible(child: Text(c.otherUserName, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16))),
+            const SizedBox(width: 6),
+            ResidentBadge(resident: c.otherUserResident, building: c.otherUserBuilding, dense: true),
+          ]),
           Text(c.productTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: Colors.white70)),
         ]),
         actions: [

@@ -5,6 +5,7 @@ import '../api/services.dart';
 import '../state/session.dart';
 import '../ui/format.dart';
 import '../ui/theme.dart';
+import '../ui/residence_badge.dart';
 import '../ui/widgets.dart';
 import 'chat_screen.dart';
 
@@ -159,7 +160,10 @@ class _ProductScreenState extends State<ProductScreen> {
                       const Icon(Icons.verified, size: 16, color: Brand.primary),
                     ],
                   ]),
-                  subtitle: Text(p.sellerVerified ? 'Sinh viên đã xác thực' : 'Người bán'),
+                  subtitle: Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                    Text(p.sellerVerified ? 'Sinh viên đã xác thực' : 'Người bán'),
+                    ResidentBadge(resident: p.sellerResident, building: p.sellerBuilding),
+                  ]),
                 ),
               ),
               const SizedBox(height: 8),

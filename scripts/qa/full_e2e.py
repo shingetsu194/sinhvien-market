@@ -556,12 +556,21 @@ if pa_target:
     cat_id = pa_target.get("categoryId") or cats[0]["id"]
     new = check("Gợi ý giá bán khi đăng tin", seller.call("POST", "/api/marketplace/price-advice", {"title": pa_target["title"], "categoryId": cat_id, "condition": "used"}), 200) or {}
     record(new.get("suggestedListPrice") is not None, "Có giá bán gợi ý", f"{new.get('suggestedListPrice')} trong {new.get('fairRange')}")
+    # 24/12: không có ảnh -> vẫn gợi ý, kèm câu nhắc "thêm ảnh sẽ đánh giá tốt hơn" và thứ tự 3 bước
+    hint_txt = new.get("imageHint") or ""
+    record(new.get("imageProvided") is False and "ảnh" in hint_txt and "chúng tôi" in hint_txt and " AI " not in f" {hint_txt} ",
+           "Không có ảnh: có câu nhắc thêm ảnh để đánh giá tốt hơn (xưng \"chúng tôi\")", (new.get("imageHint") or "")[:120])
+    record(new.get("steps") == {"scan": "skipped", "market": "skipped", "blend": "done"},
+           "Không có ảnh: bước quét ảnh ghi 'bỏ qua'", json.dumps(new.get("steps"), ensure_ascii=False))
     img_url = "data:image/jpeg;base64," + base64.b64encode(tiny_jpeg()).decode()
     rich = check("Gợi ý giá có quét ảnh + tra giá thị trường", seller.call("POST", "/api/marketplace/price-advice", {"title": pa_target["title"], "categoryId": cat_id, "condition": "like_new", "imageDataUrl": img_url, "research": True}), 200) or {}
     att = rich.get("attribution") or ""
     record(att.startswith("Định giá") and "Nguồn:" in att and "SinhVienMarket" in att, "Có dòng 'Định giá … – Nguồn: …'", att[:180])
     scan = rich.get("imageScan")
-    record(bool((scan or {}).get("item")) or bool(rich.get("notes")), "AI quét ảnh trước khi định giá (hoặc nói rõ vì sao bỏ qua)",
+    st_rich = rich.get("steps") or {}
+    record(rich.get("imageProvided") is True and rich.get("imageHint") is None and st_rich.get("scan") in ("done", "failed", "mismatch"),
+           "Có ảnh: bước 1 là quét ảnh (không còn câu nhắc thêm ảnh)", json.dumps(st_rich, ensure_ascii=False))
+    record(bool((scan or {}).get("item")) or bool(rich.get("notes")), "Quét ảnh trước khi định giá (hoặc nói rõ vì sao bỏ qua)",
            json.dumps(scan if scan else rich.get("notes"), ensure_ascii=False)[:180])
     mk = rich.get("market")
     record((mk or {}).get("method") in ("google_search", "ai_estimate") or bool(rich.get("notes")), "Có giá thị trường ngoài sàn (hoặc nói rõ vì sao bỏ qua)",
@@ -594,6 +603,33 @@ check("Phần thưởng (xu, chuỗi điểm danh)", buyer.call("GET", "/api/use
 check("Đếm thông báo chưa đọc", buyer.call("GET", "/api/notifications/unread"), 200)
 
 # ================================================================ H. KTX – sinh viên
+section("H0. Nhận diện cư dân KTX / ngoài KTX")
+# Trạng thái lấy từ giường KTX đang được xếp (không lấy địa chỉ tự khai). u02 là cư dân theo dữ liệu seed.
+me_b = check("Cư dân: /auth/me có trạng thái chỗ ở", buyer.call("GET", "/api/auth/me"), 200) or {}
+res_b = ((me_b.get("user") or me_b).get("residence") or {})
+record(res_b.get("status") == "resident" and bool(res_b.get("buildingName")) and bool(res_b.get("roomNumber")),
+       "Cư dân thấy 'Cư dân KTX' + tòa + phòng của mình", json.dumps(res_b, ensure_ascii=False))
+me_o = check("Sinh viên khác: /auth/me có trạng thái chỗ ở", other.call("GET", "/api/auth/me"), 200) or {}
+res_o = ((me_o.get("user") or me_o).get("residence") or {})
+record(res_o.get("status") in ("resident", "pending", "outside"), "Trạng thái hợp lệ (cư dân / chờ xếp phòng / ngoài KTX)", str(res_o.get("status")))
+flags = [p.get("sellerResident") for p in plist]
+record(all(isinstance(f, bool) for f in flags) and any(flags) and not all(flags),
+       "Danh sách tin có cờ người bán ở KTX (có cả cư dân và ngoài KTX)",
+       f"{sum(1 for f in flags if f)} tin của cư dân / {len(flags)} tin")
+res_card = next((p for p in plist if p.get("sellerResident")), None)
+if res_card:
+    record(bool(res_card.get("sellerBuilding")), "Tin của cư dân ghi rõ tòa", f"{res_card.get('sellerName')} · {res_card.get('sellerBuilding')}")
+    d0 = check("Chi tiết tin có cờ cư dân", guest.call("GET", f"/api/marketplace/product?id={res_card['id']}"), 200) or {}
+    record(d0.get("sellerResident") is True, "Trang chi tiết hiện 'Cư dân KTX'", str(d0.get("sellerBuilding")))
+buyer_id = (me_b.get("user") or me_b).get("id")
+pp = check("Hồ sơ công khai của cư dân", guest.call("GET", f"/api/users/{buyer_id}/profile"), 200) or {}
+pres = pp.get("residence") or {}
+record(pres.get("resident") is True and "roomNumber" not in pres and "room" not in json.dumps(pres),
+       "Người khác chỉ thấy tòa, không thấy số phòng", json.dumps(pres, ensure_ascii=False))
+convs = items(check("Danh sách chat có cờ cư dân của người kia", buyer.call("GET", "/api/user/conversations"), 200))
+record(all(isinstance(c.get("otherUserResident"), bool) for c in convs) if convs else True,
+       "Mỗi cuộc chat có cờ cư dân/ngoài KTX", f"{len(convs)} cuộc chat")
+
 section("H. Ký túc xá – sinh viên")
 resident = buyer  # tài khoản test u02 là cư dân (seed)
 check("Hồ sơ lưu trú", resident.call("GET", "/api/residence/applications"), 200)

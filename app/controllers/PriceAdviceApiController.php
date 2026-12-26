@@ -34,6 +34,9 @@ class PriceAdviceApiController extends ApiController
     /** Image scans and web look-ups cost AI quota: a tighter budget, then marketplace data only. */
     public const RESEARCH_LIMIT = 8;
     public const RESEARCH_WINDOW_SECONDS = 600;
+    /** Shown with every no-photo suggestion: a photo lets us judge the real condition. User-facing text speaks as "chúng tôi". */
+    public const NO_IMAGE_NOTE = 'Gợi ý này chưa có ảnh nên chúng tôi chỉ dựa vào tên món và tình trạng bạn chọn. '
+        . 'Nếu bạn thêm ảnh sản phẩm, chúng tôi sẽ quét tình trạng thật của món đồ trước rồi mới định giá, kết quả sẽ sát hơn.';
 
     public function advise(): void
     {
@@ -112,16 +115,26 @@ class PriceAdviceApiController extends ApiController
         $scan = null;
         $market = null;
         $effective = $condition;
+        // What the AI did, in order, so the seller sees the photo was checked before any price.
+        $steps = [
+            'scan' => $imageBytes === null ? 'skipped' : 'failed',
+            'market' => $research ? 'failed' : 'skipped',
+            'blend' => 'done',
+        ];
         if (($imageBytes !== null || $research) && $this->researchAllowed($userId, $notes)) {
+            // Worst case: scan 25 s + web search 20 s + Gemini estimate 12 s = 57 s, above PHP's default 30 s.
+            @set_time_limit(90);
             if ($imageBytes !== null) {
                 // Step 1: look at the photo before any number is given.
                 $scan = MarketPriceResearch::scanImage($imageBytes, (string)$imageMime, $title);
                 if ($scan === null) {
-                    $notes[] = 'AI chưa quét được ảnh lúc này; giá tính theo tình trạng bạn chọn.';
+                    $notes[] = 'Chúng tôi chưa quét được ảnh lúc này; giá tính theo tình trạng bạn chọn.';
                 } elseif (!$scan['matchesTitle'] && $scan['confidence'] !== 'low') {
                     // A photo of something else says nothing about this item's condition.
-                    $notes[] = "Ảnh có vẻ không khớp tiêu đề: AI thấy “{$scan['item']}”. Kiểm tra lại ảnh hoặc tiêu đề trước khi đăng; giá tính theo tiêu đề.";
+                    $steps['scan'] = 'mismatch';
+                    $notes[] = "Ảnh có vẻ không khớp tiêu đề: chúng tôi thấy “{$scan['item']}” trong ảnh. Kiểm tra lại ảnh hoặc tiêu đề trước khi đăng; giá tính theo tiêu đề.";
                 } else {
+                    $steps['scan'] = 'done';
                     $effective = PriceAdvisor::cautiousCondition($condition, $scan['condition'], $scan['confidence']);
                 }
             }
@@ -130,15 +143,21 @@ class PriceAdviceApiController extends ApiController
                 $market = MarketPriceResearch::marketPrices(self::researchQuery($title, $scan));
                 if ($market === null) {
                     $notes[] = 'Chưa tra được giá thị trường lúc này; giá dựa trên dữ liệu trong sàn.';
+                } else {
+                    $steps['market'] = ($market['method'] ?? '') === 'ai_estimate' ? 'estimate' : 'done';
                 }
             }
         }
+
         // Step 3: blend with comparable listings on the marketplace.
         $advice = PriceAdvisor::advise(['title' => $title, 'condition' => $effective],
             $products->priceComparables((int)$categoryId), ['role' => 'seller', 'market' => $market]);
         $advice['message'] = null;
         $advice['messageSource'] = null;
         $advice['sellerCondition'] = $condition;
+        $advice['imageProvided'] = $imageBytes !== null;
+        $advice['imageHint'] = $imageBytes === null ? self::NO_IMAGE_NOTE : null;
+        $advice['steps'] = $steps;
         if ($scan !== null) {
             $scan['adjusted'] = $effective !== $condition;
         }

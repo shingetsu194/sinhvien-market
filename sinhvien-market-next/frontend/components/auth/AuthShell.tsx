@@ -22,14 +22,14 @@ export function AuthShell({
 }: AuthShellProps) {
   return (
     <div
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br from-blue-50 via-white to-sky-100 px-4 py-8 sm:px-6 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br from-brand-50 via-white to-flame-100 px-4 py-8 sm:px-6 dark:from-stone-950 dark:via-stone-900 dark:to-brand-950"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-48 -right-48 h-[680px] w-[680px] rounded-full animate-float-orb"
         style={{
           background:
-            "radial-gradient(circle, rgba(37,99,235,0.16) 0%, transparent 62%)",
+            "radial-gradient(circle, rgba(204,59,24,0.16) 0%, transparent 62%)",
         }}
       />
       <div
@@ -44,12 +44,12 @@ export function AuthShell({
       />
 
       <div className="fixed top-4 right-4 z-20">
-        <ThemeToggle className="border-blue-200 bg-white/85 text-slate-700 shadow-xs backdrop-blur-md hover:border-blue-400 hover:bg-white hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-white" />
+        <ThemeToggle className="border-brand-200 bg-white/85 text-stone-700 shadow-xs backdrop-blur-md hover:border-brand-400 hover:bg-white hover:text-brand-700 dark:border-stone-700 dark:bg-stone-800/80 dark:text-white" />
       </div>
 
       <main
         className={cn(
-          "relative z-10 w-full rounded-2xl border border-blue-100 bg-white/95 p-6 shadow-[0_20px_60px_rgba(37,99,235,0.12)] backdrop-blur-xl animate-slide-up sm:p-10 dark:border-slate-700/70 dark:bg-surface/92",
+          "relative z-10 w-full rounded-2xl border border-brand-100 bg-white/95 p-6 shadow-[0_20px_60px_rgba(204,59,24,0.12)] backdrop-blur-xl animate-slide-up sm:p-10 dark:border-stone-700/70 dark:bg-surface/92",
           maxWidth === "lg" ? "max-w-[520px]" : "max-w-[480px]",
         )}
       >
@@ -58,7 +58,7 @@ export function AuthShell({
             <div className="mb-3 flex justify-center">
               <div
                 aria-hidden="true"
-                className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-sky-500 text-white shadow-md-p"
+                className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-brand-600 to-flame-500 text-white shadow-md-p"
               >
                 {headerIcon}
               </div>

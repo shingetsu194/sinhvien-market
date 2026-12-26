@@ -46,7 +46,7 @@ export function MeetingPointList({
                 </span>
               )}
               {p.hasCamera && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-bold text-sky-700 dark:text-sky-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-flame-500/10 px-2 py-0.5 text-[11px] font-bold text-flame-700 dark:text-flame-300">
                   <Camera className="h-3 w-3" /> Camera
                 </span>
               )}

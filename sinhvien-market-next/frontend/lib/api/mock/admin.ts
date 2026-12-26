@@ -721,7 +721,7 @@ function createInitialDb(): AdminMockDb {
         imageUrl: makeBannerSvg(
           "Chào Tân Sinh Viên 2026",
           "Săn giáo trình & đồ dùng KTX tiết kiệm đến 70%",
-          "#1d4ed8",
+          "#b13317",
           "#0284c7",
         ),
         link: "/products?category=sach-giao-trinh",
@@ -736,7 +736,7 @@ function createInitialDb(): AdminMockDb {
           "Đấu Giá Đồ Công Nghệ",
           "Laptop, bàn phím cơ, tai nghe chính hãng giá khởi điểm từ 50K",
           "#0369a1",
-          "#2563eb",
+          "#cc3b18",
         ),
         link: "/products?type=auction",
         isActive: true,
@@ -750,7 +750,7 @@ function createInitialDb(): AdminMockDb {
           "Giveaway Tháng 10",
           "Tham gia miễn phí dành cho mọi sinh viên đã xác thực email",
           "#1e40af",
-          "#0ea5e9",
+          "#f7850f",
         ),
         link: "/giveaways",
         isActive: false,
@@ -767,7 +767,7 @@ function createInitialDb(): AdminMockDb {
         imageUrl: makeBannerSvg(
           "DareU EK87 Mechanical",
           "Quà tặng Giveaway SinhVienMarket",
-          "#1d4ed8",
+          "#b13317",
           "#0284c7",
         ),
         endTime: "2026-11-10T20:00:00+07:00",
@@ -1582,7 +1582,7 @@ export async function mockCreateBanner(input: {
       makeBannerSvg(
         cleanTitle,
         input.link.trim() || "SinhVienMarket",
-        "#2563eb",
+        "#cc3b18",
         "#0284c7",
       ),
     createdAt: new Date().toISOString(),
@@ -1719,7 +1719,7 @@ export async function mockCreateGiveaway(input: {
     endTime: new Date(input.endTime).toISOString(),
     imageUrl:
       input.imageUrl ||
-      makeBannerSvg(cleanTitle, "Giveaway SinhVienMarket", "#2563eb", "#0ea5e9"),
+      makeBannerSvg(cleanTitle, "Giveaway SinhVienMarket", "#cc3b18", "#f7850f"),
     status: "active",
     winnerId: null,
     winnerName: null,

@@ -72,11 +72,11 @@ export default function AccountLockedPage() {
 
   return (
     <div
-      className="flex min-h-screen items-center justify-center bg-linear-to-br from-blue-50 via-white to-sky-100 p-5 text-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950"
+      className="flex min-h-screen items-center justify-center bg-linear-to-br from-brand-50 via-white to-flame-100 p-5 text-stone-50 dark:from-stone-950 dark:via-stone-900 dark:to-brand-950"
     >
-      <main className="w-full max-w-[540px] rounded-[24px] border border-blue-200 bg-slate-900/95 px-6 py-10 text-center shadow-[0_25px_50px_-12px_rgba(37,99,235,0.2)] backdrop-blur-xl animate-slide-up sm:px-10 sm:py-12 dark:border-white/10">
+      <main className="w-full max-w-[540px] rounded-[24px] border border-brand-200 bg-stone-900/95 px-6 py-10 text-center shadow-[0_25px_50px_-12px_rgba(204,59,24,0.2)] backdrop-blur-xl animate-slide-up sm:px-10 sm:py-12 dark:border-white/10">
         {loading || !lockInfo ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-12 text-slate-300">
+          <div className="flex flex-col items-center justify-center gap-3 py-12 text-stone-300">
             <Spinner size="md" />
             <p className="text-sm">Đang kiểm tra trạng thái tài khoản...</p>
           </div>
@@ -92,7 +92,7 @@ export default function AccountLockedPage() {
             <h1 className="mb-3 text-[28px] font-extrabold tracking-tight text-white">
               Tài Khoản Đã Bị Khóa
             </h1>
-            <p className="mb-8 text-base leading-relaxed text-slate-400">
+            <p className="mb-8 text-base leading-relaxed text-stone-400">
               Xin chào{" "}
               <strong className="font-bold text-white">
                 {lockInfo.name ?? "bạn"}
@@ -100,31 +100,31 @@ export default function AccountLockedPage() {
               , tài khoản của bạn hiện đang bị hạn chế truy cập.
             </p>
 
-            <div className="mb-8 space-y-4 rounded-2xl border border-white/5 border-l-4 border-l-red-500 bg-slate-900/60 p-6 text-left">
+            <div className="mb-8 space-y-4 rounded-2xl border border-white/5 border-l-4 border-l-red-500 bg-stone-900/60 p-6 text-left">
               {lockInfo.lockedAt && (
                 <div>
-                  <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                  <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-400 uppercase">
                     <CalendarX2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Thời điểm bị khóa</span>
                   </div>
-                  <div className="text-[15px] font-medium text-slate-100">
+                  <div className="text-[15px] font-medium text-stone-100">
                     {formatLockedDate(lockInfo.lockedAt)}
                   </div>
                 </div>
               )}
 
               <div>
-                <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-400 uppercase">
                   <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Lý do khóa</span>
                 </div>
-                <div className="text-[15px] font-medium text-slate-100">
+                <div className="text-[15px] font-medium text-stone-100">
                   {lockInfo.reason || "Vi phạm điều khoản sử dụng"}
                 </div>
               </div>
 
               <div>
-                <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-400 uppercase">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Hệ thống sẽ mở lại vào</span>
                 </div>
@@ -139,10 +139,10 @@ export default function AccountLockedPage() {
             <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-4">
               <a
                 href="mailto:admin@sinhvienmarket.vn?subject=Khi%E1%BA%BFu%20n%E1%BA%A1i%20kh%C3%B3a%20t%C3%A0i%20kho%E1%BA%A3n"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[15px] font-semibold text-white shadow-[0_4px_15px_rgba(37,99,235,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(37,99,235,0.45)]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[15px] font-semibold text-white shadow-[0_4px_15px_rgba(204,59,24,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(204,59,24,0.45)]"
                 style={{
                   background:
-                    "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)",
+                    "linear-gradient(135deg, #ef5a2f 0%, #cc3b18 100%)",
                 }}
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />

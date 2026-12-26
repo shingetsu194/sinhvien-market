@@ -6,6 +6,7 @@ import '../api/services.dart';
 import '../config.dart';
 import '../state/session.dart';
 import '../ui/theme.dart';
+import '../ui/residence_badge.dart';
 import '../ui/widgets.dart';
 
 /// Tab "Tôi": profile header + menu, like Shopee's "Tôi".
@@ -104,6 +105,14 @@ class _MeScreenState extends State<MeScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(color: Colors.white70, fontSize: 12),
                       ),
+                      if (residenceLook(user) != null) ...[
+                        const SizedBox(height: 6),
+                        Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                          MyResidenceChip(user),
+                          if (residenceLook(user)!.detail.isNotEmpty)
+                            Text(residenceLook(user)!.detail, style: const TextStyle(color: Colors.white, fontSize: 11.5)),
+                        ]),
+                      ],
                     ]),
                   ),
                 ]),

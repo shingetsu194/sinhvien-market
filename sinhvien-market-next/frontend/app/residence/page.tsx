@@ -49,7 +49,7 @@ const APPLICATION_STATUS_META: Record<
   },
   under_review: {
     label: "Đang thẩm định",
-    cls: "bg-blue-500/15 text-blue-600 dark:text-blue-300",
+    cls: "bg-brand-500/15 text-brand-600 dark:text-brand-300",
   },
   approved: {
     label: "Đã duyệt",
@@ -61,7 +61,7 @@ const APPLICATION_STATUS_META: Record<
   },
   withdrawn: {
     label: "Đã rút đơn",
-    cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300",
+    cls: "bg-stone-500/15 text-stone-600 dark:text-stone-300",
   },
 };
 
@@ -79,7 +79,7 @@ const CONTRACT_STATUS_META: Record<
   },
   expired: {
     label: "Đã hết hạn",
-    cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300",
+    cls: "bg-stone-500/15 text-stone-600 dark:text-stone-300",
   },
   terminated: {
     label: "Đã chấm dứt",
@@ -273,7 +273,7 @@ function ResidenceContent() {
           <div className="mb-6 grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-border bg-surface p-4 shadow-xs">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/15 text-brand-500">
                   <UserCheck className="h-5 w-5" />
                 </div>
                 <div>
@@ -462,7 +462,7 @@ function ResidenceContent() {
             <div className="space-y-6">
               <section className="rounded-3xl border border-border bg-surface p-5 shadow-xs sm:p-7">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 text-blue-500">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-500">
                     <Building2 className="h-5 w-5" />
                   </div>
                   <div>
@@ -489,7 +489,7 @@ function ResidenceContent() {
                 {stay?.currentContract && stay.extensionFrom && (
                   <div
                     data-testid="stay-current"
-                    className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-500/25 bg-blue-500/5 p-3 text-xs font-semibold text-fg"
+                    className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-500/25 bg-brand-500/5 p-3 text-xs font-semibold text-fg"
                   >
                     <span>
                       Bạn đang có thời gian lưu trú{" "}
@@ -658,11 +658,11 @@ function ResidenceContent() {
                       return (
                         <li
                           key={contract.id}
-                          className="rounded-2xl border border-blue-500/25 bg-blue-500/5 p-4"
+                          className="rounded-2xl border border-brand-500/25 bg-brand-500/5 p-4"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-fg">
-                              <ShieldCheck className="h-4 w-4 text-blue-500" />
+                              <ShieldCheck className="h-4 w-4 text-brand-500" />
                               {contract.contractNumber}
                             </span>
                             <span

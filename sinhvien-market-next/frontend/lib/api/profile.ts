@@ -64,6 +64,8 @@ export interface PublicProfile {
   bio: string;
   university: string;
   dormitoryAddress: string;
+  /** From the assigned dormitory bed (building only); absent in mock data. */
+  residence?: { resident: boolean; building: string | null };
   socialContact: string;
   availableTime: string;
   averageRating: number;

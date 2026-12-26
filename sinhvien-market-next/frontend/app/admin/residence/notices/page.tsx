@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 const TYPE_META: Record<ResidenceNotice["type"], { label: string; cls: string; icon: typeof Megaphone }> = {
   announcement: {
     label: "Thông báo",
-    cls: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-sky-300",
+    cls: "bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-500/15 dark:text-flame-300",
     icon: Megaphone,
   },
   event: {
@@ -146,7 +146,7 @@ function NoticesAdminContent() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <form
           onSubmit={submit}
-          className="space-y-3 self-start rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border"
+          className="space-y-3 self-start rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border"
         >
           <h3 className="flex items-center gap-2 text-base font-extrabold text-fg">
             <Send className="h-4 w-4 text-primary" /> Đăng mới
@@ -196,7 +196,7 @@ function NoticesAdminContent() {
           </button>
         </form>
 
-        <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+        <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-base font-extrabold text-fg">
               Bảng tin ({visible.length}) · {publishedRules} nội quy đang áp dụng
@@ -244,7 +244,7 @@ function NoticesAdminContent() {
                           </span>
                         )}
                         {notice.status === "archived" && (
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-500/15 dark:text-slate-300">
+                          <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-600 dark:bg-stone-500/15 dark:text-stone-300">
                             Đã gỡ
                           </span>
                         )}

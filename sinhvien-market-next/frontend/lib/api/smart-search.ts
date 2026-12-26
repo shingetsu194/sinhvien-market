@@ -17,6 +17,8 @@ export interface SmartSearchProduct {
   sellerName: string;
   sellerVerified: boolean;
   sellerBuildingName: string | null;
+  sellerResident?: boolean;
+  sellerBuilding?: string | null;
   imageUrl: string | null;
   createdAt: string | null;
 }

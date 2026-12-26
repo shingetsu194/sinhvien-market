@@ -39,8 +39,8 @@ const CONFETTI_PIECES = Array.from({ length: 28 }, (_, idx) => ({
   delay: `${(idx % 7) * 0.12}s`,
   color: [
     "bg-amber-400",
-    "bg-sky-500",
-    "bg-blue-500",
+    "bg-flame-500",
+    "bg-brand-500",
     "bg-emerald-400",
     "bg-cyan-400",
   ][idx % 5],
@@ -230,26 +230,26 @@ function GiveawaySpinInner() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-28 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />
-        <div className="h-72 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />
-        <div className="h-64 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />
+        <div className="h-28 animate-pulse rounded-2xl bg-white dark:bg-stone-900" />
+        <div className="h-72 animate-pulse rounded-2xl bg-white dark:bg-stone-900" />
+        <div className="h-64 animate-pulse rounded-2xl bg-white dark:bg-stone-900" />
       </div>
     );
   }
 
   if (!giveaway) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
-        <Gift className="mx-auto mb-3 h-12 w-12 text-slate-400" />
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+      <div className="rounded-2xl border border-stone-200 bg-white p-12 text-center dark:border-stone-800 dark:bg-stone-900">
+        <Gift className="mx-auto mb-3 h-12 w-12 text-stone-400" />
+        <h2 className="text-lg font-bold text-stone-900 dark:text-white">
           Không tìm thấy sự kiện Giveaway
         </h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
           Sự kiện này không tồn tại hoặc đã bị xóa khỏi hệ thống.
         </p>
         <Link
           href="/admin/giveaways"
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500"
         >
           <ArrowLeft className="h-4 w-4" />
           Quay lại danh sách Giveaways
@@ -265,7 +265,7 @@ function GiveawaySpinInner() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/admin/giveaways"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-stone-700 transition hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
         >
           <ArrowLeft className="h-4 w-4" />
           Danh sách Giveaways
@@ -273,7 +273,7 @@ function GiveawaySpinInner() {
 
         {allGiveaways.length > 1 && (
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-semibold text-stone-500 dark:text-stone-400">
               Chọn sự kiện:
             </span>
             <select
@@ -283,7 +283,7 @@ function GiveawaySpinInner() {
               onChange={(e) =>
                 router.push(`/admin/giveaway-spin?id=${e.target.value}`)
               }
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
             >
               {allGiveaways.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -296,7 +296,7 @@ function GiveawaySpinInner() {
         )}
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-4">
             {giveaway.imageUrl ? (
@@ -304,17 +304,17 @@ function GiveawaySpinInner() {
               <img
                 src={giveaway.imageUrl}
                 alt={giveaway.title}
-                className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 object-cover dark:border-slate-700"
+                className="h-16 w-16 shrink-0 rounded-2xl border border-stone-200 object-cover dark:border-stone-700"
               />
             ) : (
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-blue-500 to-sky-500 text-white shadow-md">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-flame-500 text-white shadow-md">
                 <Gift className="h-8 w-8" />
               </div>
             )}
 
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
+                <span className="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">
                   GIVEAWAY #{giveaway.id}
                 </span>
                 {isEnded ? (
@@ -330,31 +330,31 @@ function GiveawaySpinInner() {
                 )}
               </div>
 
-              <h2 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
+              <h2 className="mt-1 text-lg font-extrabold text-stone-900 dark:text-white">
                 {giveaway.title}
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                 {giveaway.description}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 dark:border-slate-800 dark:bg-slate-800/60">
-              <span className="block text-[11px] text-slate-400">
+            <div className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 dark:border-stone-800 dark:bg-stone-800/60">
+              <span className="block text-[11px] text-stone-400">
                 Hạn đăng ký
               </span>
-              <span className="mt-0.5 inline-flex items-center gap-1 font-bold text-slate-700 dark:text-slate-200">
-                <Calendar className="h-3.5 w-3.5 text-blue-500" />
+              <span className="mt-0.5 inline-flex items-center gap-1 font-bold text-stone-700 dark:text-stone-200">
+                <Calendar className="h-3.5 w-3.5 text-brand-500" />
                 {formatDateTimeVi(giveaway.endTime)}
               </span>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 dark:border-slate-800 dark:bg-slate-800/60">
-              <span className="block text-[11px] text-slate-400">
+            <div className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 dark:border-stone-800 dark:bg-stone-800/60">
+              <span className="block text-[11px] text-stone-400">
                 Danh sách hợp lệ
               </span>
-              <span className="mt-0.5 inline-flex items-center gap-1 font-bold text-blue-600 dark:text-blue-400">
+              <span className="mt-0.5 inline-flex items-center gap-1 font-bold text-brand-600 dark:text-brand-400">
                 <Users className="h-3.5 w-3.5" />
                 {giveaway.participants.length} sinh viên
               </span>
@@ -364,7 +364,7 @@ function GiveawaySpinInner() {
       </div>
 
       {isEnded && winnerParticipant && (
-        <div className="relative overflow-hidden rounded-2xl border-2 border-amber-400/80 bg-linear-to-r from-amber-50 via-yellow-50 to-orange-50 p-6 shadow-md dark:border-amber-500/50 dark:from-amber-950/40 dark:via-slate-900 dark:to-orange-950/30">
+        <div className="relative overflow-hidden rounded-2xl border-2 border-amber-400/80 bg-linear-to-r from-amber-50 via-yellow-50 to-orange-50 p-6 shadow-md dark:border-amber-500/50 dark:from-amber-950/40 dark:via-stone-900 dark:to-orange-950/30">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-amber-400 to-orange-500 text-white shadow-lg">
@@ -374,10 +374,10 @@ function GiveawaySpinInner() {
                 <span className="text-xs font-extrabold tracking-wider text-amber-700 uppercase dark:text-amber-400">
                   🎉 Chúc mừng sinh viên trúng thưởng
                 </span>
-                <h3 className="mt-0.5 text-xl font-black text-slate-900 dark:text-white">
+                <h3 className="mt-0.5 text-xl font-black text-stone-900 dark:text-white">
                   {winnerParticipant.name}
                 </h3>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                <p className="text-xs font-medium text-stone-600 dark:text-stone-300">
                   Email: {winnerParticipant.email} • Mã SV tham gia: #{winnerParticipant.id}
                 </p>
               </div>
@@ -385,7 +385,7 @@ function GiveawaySpinInner() {
 
             <Link
               href={`/admin/users/detail?id=${winnerParticipant.id}`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-xs transition hover:bg-amber-400"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-stone-950 shadow-xs transition hover:bg-amber-400"
             >
               Xem hồ sơ người trúng giải
               <ExternalLink className="h-3.5 w-3.5" />
@@ -394,7 +394,7 @@ function GiveawaySpinInner() {
         </div>
       )}
 
-      <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-6 text-white shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-stone-800 bg-stone-950 p-6 text-white shadow-xl">
         {showConfetti && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             {CONFETTI_PIECES.map((piece) => (
@@ -411,7 +411,7 @@ function GiveawaySpinInner() {
         )}
 
         <div className="mb-5 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 px-3 py-1 text-xs font-bold text-blue-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/20 px-3 py-1 text-xs font-bold text-brand-300">
             <Dices className="h-3.5 w-3.5" />
             Bàn quay ngẫu nhiên công bằng (6 giây)
           </span>
@@ -425,16 +425,16 @@ function GiveawaySpinInner() {
         </div>
 
         {giveaway.participants.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 py-12 text-center text-slate-400">
+          <div className="rounded-xl border border-dashed border-stone-800 py-12 text-center text-stone-400">
             Chưa có sinh viên nào đăng ký tham gia sự kiện này.
           </div>
         ) : (
           <div
             ref={viewportRef}
-            className="relative mx-auto overflow-hidden rounded-2xl border-2 border-blue-500/40 bg-slate-900/90 py-6 shadow-inner"
+            className="relative mx-auto overflow-hidden rounded-2xl border-2 border-brand-500/40 bg-stone-900/90 py-6 shadow-inner"
           >
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-slate-950 to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-slate-950 to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-stone-950 to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-stone-950 to-transparent" />
 
             <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center justify-between">
               <div className="h-0 w-0 border-x-10 border-t-14 border-x-transparent border-t-amber-400 drop-shadow-md" />
@@ -462,16 +462,16 @@ function GiveawaySpinInner() {
                       "shrink-0 rounded-xl border p-3.5 text-center transition",
                       isWinnerCard
                         ? "border-amber-400 bg-amber-500/20 shadow-lg"
-                        : "border-slate-800 bg-slate-900/90",
+                        : "border-stone-800 bg-stone-900/90",
                     )}
                   >
-                    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-linear-to-br from-blue-500 to-sky-600 text-sm font-extrabold text-white shadow-sm">
+                    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-linear-to-br from-brand-500 to-flame-600 text-sm font-extrabold text-white shadow-sm">
                       {getInitials(player.name)}
                     </div>
                     <p className="mt-2.5 truncate text-sm font-bold text-white">
                       {player.name}
                     </p>
-                    <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                    <p className="mt-0.5 truncate text-[11px] text-stone-400">
                       {player.email}
                     </p>
                   </div>
@@ -487,7 +487,7 @@ function GiveawaySpinInner() {
               type="button"
               disabled={spinning || giveaway.participants.length === 0}
               onClick={handleStartSpin}
-              className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-amber-400 via-orange-500 to-sky-500 px-7 py-3 text-sm font-black text-slate-950 shadow-lg transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-amber-400 via-orange-500 to-flame-500 px-7 py-3 text-sm font-black text-stone-950 shadow-lg transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Dices className={cn("h-5 w-5", spinning && "animate-spin")} />
               {spinning ? "Đang quay thưởng..." : "Bắt đầu Quay số!"}
@@ -498,7 +498,7 @@ function GiveawaySpinInner() {
             <button
               type="button"
               onClick={handleFastForward}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-xs font-bold text-slate-200 transition hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-700 bg-stone-800 px-4 py-3 text-xs font-bold text-stone-200 transition hover:bg-stone-700"
             >
               <FastForward className="h-4 w-4 text-amber-400" />
               Hiện kết quả ngay
@@ -507,24 +507,24 @@ function GiveawaySpinInner() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-200 p-4 dark:border-slate-800">
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900">
+        <div className="border-b border-stone-200 p-4 dark:border-stone-800">
+          <h3 className="text-base font-bold text-stone-900 dark:text-white">
             Danh sách sinh viên đăng ký tham gia ({giveaway.participants.length})
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-stone-500 dark:text-stone-400">
             Tất cả tài khoản hợp lệ được đưa vào dải băng chuyền quay số ngẫu nhiên
           </p>
         </div>
 
         {giveaway.participants.length === 0 ? (
-          <div className="p-8 text-center text-sm text-slate-500">
+          <div className="p-8 text-center text-sm text-stone-500">
             Chưa có người tham gia.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-bold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
+              <thead className="border-b border-stone-200 bg-stone-50/80 text-xs font-bold tracking-wider text-stone-500 uppercase dark:border-stone-800 dark:bg-stone-800/50 dark:text-stone-400">
                 <tr>
                   <th className="px-4 py-3">STT</th>
                   <th className="px-4 py-3">Sinh viên</th>
@@ -533,33 +533,33 @@ function GiveawaySpinInner() {
                   <th className="px-4 py-3 text-right">Kết quả</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                 {giveaway.participants.map((p, index) => {
                   const isWinner = giveaway.winnerId === p.id;
                   return (
                     <tr
                       key={p.id}
                       className={cn(
-                        "transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40",
+                        "transition hover:bg-stone-50/80 dark:hover:bg-stone-800/40",
                         isWinner && "bg-amber-50/60 dark:bg-amber-500/10",
                       )}
                     >
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-slate-500">
+                      <td className="px-4 py-3 font-mono text-xs font-bold text-stone-500">
                         #{index + 1}
                       </td>
-                      <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                      <td className="px-4 py-3 font-semibold text-stone-900 dark:text-white">
                         <Link
                           href={`/admin/users/detail?id=${p.id}`}
-                          className="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400"
+                          className="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-400"
                         >
                           {p.name}
                           <ExternalLink className="h-3 w-3 opacity-60" />
                         </Link>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-3 text-xs text-stone-500 dark:text-stone-400">
                         {p.email}
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-3 text-xs text-stone-500 dark:text-stone-400">
                         {formatDateTimeVi(p.joinedAt)}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -569,7 +569,7 @@ function GiveawaySpinInner() {
                             Trúng thưởng
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                          <span className="inline-flex items-center gap-1 text-xs text-stone-400">
                             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                             Đã đăng ký
                           </span>
@@ -602,10 +602,10 @@ function GiveawaySpinInner() {
               <p className="text-xs font-bold tracking-wider text-amber-600 uppercase dark:text-amber-400">
                 Sinh viên may mắn trúng giải
               </p>
-              <h4 className="mt-1 text-xl font-black text-slate-900 dark:text-white">
+              <h4 className="mt-1 text-xl font-black text-stone-900 dark:text-white">
                 {winnerModalPlayer.name}
               </h4>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                 {winnerModalPlayer.email}
               </p>
             </div>
@@ -614,7 +614,7 @@ function GiveawaySpinInner() {
               <button
                 type="button"
                 onClick={() => setWinnerModalPlayer(null)}
-                className="rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-500"
+                className="rounded-xl bg-brand-600 px-5 py-2 text-xs font-bold text-white hover:bg-brand-500"
               >
                 Hoàn tất
               </button>
@@ -635,7 +635,7 @@ export default function AdminGiveawaySpinPage() {
     >
       <Suspense
         fallback={
-          <div className="h-72 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />
+          <div className="h-72 animate-pulse rounded-2xl bg-white dark:bg-stone-900" />
         }
       >
         <GiveawaySpinInner key={refreshKey} />

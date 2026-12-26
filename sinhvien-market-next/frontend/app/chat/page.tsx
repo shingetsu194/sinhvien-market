@@ -15,6 +15,7 @@ import {
 } from "@/lib/api/user-flows";
 import { subscribeToChat } from "@/lib/realtime";
 import { UserAvatar } from "@/components/ui/UserAvatar";
+import { ResidentBadge } from "@/components/ui/ResidenceBadge";
 
 function ChatListContent() {
   const { user, loadingUser } = useMainShell();
@@ -94,6 +95,11 @@ function ChatListContent() {
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2 font-bold text-fg">
                   {conversation.otherUserName}
+                  <ResidentBadge
+                    size="xs"
+                    resident={conversation.otherUserResident}
+                    building={conversation.otherUserBuilding}
+                  />
                   {conversation.unreadCount > 0 && (
                     <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">
                       {conversation.unreadCount}

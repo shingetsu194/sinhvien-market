@@ -22,7 +22,7 @@ export function PortalAccessDialog({
   busy = false,
 }: PortalAccessDialogProps) {
   return (
-    <div className="modal-backdrop-enter fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+    <div className="modal-backdrop-enter fixed inset-0 z-[100] flex items-center justify-center bg-stone-950/70 p-4 backdrop-blur-sm">
       <section
         role="alertdialog"
         aria-modal="true"

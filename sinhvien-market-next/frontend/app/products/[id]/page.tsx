@@ -36,6 +36,7 @@ import {
 } from "@/lib/api/user-flows";
 import type { AuthUser } from "@/lib/api/types";
 import { UserAvatar } from "@/components/ui/UserAvatar";
+import { ResidentBadge } from "@/components/ui/ResidenceBadge";
 
 function ProductDetailContent() {
   const { user, loadingUser } = useMainShell();
@@ -281,12 +282,18 @@ function ProductDetailContent() {
               >
                 {product.sellerName}
               </Link>
-              {product.sellerVerified && (
-                <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Sinh viên đã xác thực
-                </p>
-              )}
+              <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                <ResidentBadge
+                  resident={product.sellerResident}
+                  building={product.sellerBuilding}
+                />
+                {product.sellerVerified && (
+                  <p className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Sinh viên đã xác thực
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 
@@ -301,8 +308,8 @@ function ProductDetailContent() {
 
           <div className="mt-5 flex flex-wrap gap-3">
             {product.sellerId === user?.id && (
-              <div className="w-full rounded-2xl border border-blue-500/25 bg-blue-500/10 p-4 text-xs">
-                <p className="font-extrabold text-blue-600 dark:text-blue-300">
+              <div className="w-full rounded-2xl border border-brand-500/25 bg-brand-500/10 p-4 text-xs">
+                <p className="font-extrabold text-brand-600 dark:text-brand-300">
                   ✨ Đây là tin đăng của bạn
                 </p>
                 <p className="mt-1 text-muted">

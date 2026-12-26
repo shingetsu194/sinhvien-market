@@ -31,21 +31,21 @@ const METRIC_CARDS: Array<{
     label: "Tòa nhà đang hoạt động",
     desc: "Khu lưu trú KTX đang mở đón sinh viên",
     icon: Building2,
-    tone: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300",
+    tone: "bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300",
   },
   {
     key: "activeRooms",
     label: "Phòng đang hoạt động",
     desc: "Phòng tiêu chuẩn & dịch vụ đủ điều kiện ở",
     icon: DoorOpen,
-    tone: "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300",
+    tone: "bg-flame-50 text-flame-600 dark:bg-flame-500/15 dark:text-flame-300",
   },
   {
     key: "totalBeds",
     label: "Tổng số giường",
     desc: "Tổng công suất giường nội trú toàn khu",
     icon: BedDouble,
-    tone: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300",
+    tone: "bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300",
   },
   {
     key: "occupiedBeds",
@@ -66,7 +66,7 @@ const METRIC_CARDS: Array<{
     label: "Hồ sơ lưu trú chờ xử lý",
     desc: "Đơn đăng ký phòng chờ Ban quản lý duyệt",
     icon: ClipboardCheck,
-    tone: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300",
+    tone: "bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300",
   },
   {
     key: "outstandingInvoices",
@@ -80,7 +80,7 @@ const METRIC_CARDS: Array<{
     label: "Thanh toán chờ đối soát",
     desc: "Khoản chuyển khoản chờ kế toán xác nhận",
     icon: FileCheck2,
-    tone: "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300",
+    tone: "bg-flame-50 text-flame-600 dark:bg-flame-500/15 dark:text-flame-300",
   },
 ];
 
@@ -140,7 +140,7 @@ function DashboardContent() {
             {METRIC_CARDS.map(({ key, label, desc, icon: Icon, tone }) => (
               <article
                 key={key}
-                className="rounded-2xl border border-blue-100 bg-surface p-5 shadow-xs transition hover:border-blue-300 dark:border-border"
+                className="rounded-2xl border border-brand-100 bg-surface p-5 shadow-xs transition hover:border-brand-300 dark:border-border"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
@@ -159,18 +159,18 @@ function DashboardContent() {
           </section>
 
           <section className="grid gap-5 lg:grid-cols-3">
-            <div className="rounded-2xl border border-blue-100 bg-surface p-5 shadow-xs dark:border-border">
+            <div className="rounded-2xl border border-brand-100 bg-surface p-5 shadow-xs dark:border-border">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-extrabold text-fg">
                   Tỷ lệ lấp đầy giường KTX
                 </span>
-                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-black text-blue-700 dark:bg-blue-500/15 dark:text-sky-300">
+                <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-black text-brand-700 dark:bg-brand-500/15 dark:text-flame-300">
                   {occupancyRate}%
                 </span>
               </div>
-              <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-blue-50 dark:bg-surface-2">
+              <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-brand-50 dark:bg-surface-2">
                 <div
-                  className="h-full rounded-full bg-linear-to-r from-blue-600 to-sky-500 transition-all"
+                  className="h-full rounded-full bg-linear-to-r from-brand-600 to-flame-500 transition-all"
                   style={{ width: `${Math.min(100, occupancyRate)}%` }}
                 />
               </div>
@@ -183,10 +183,10 @@ function DashboardContent() {
 
             <Link
               href="/admin/residence"
-              className="group flex flex-col justify-between rounded-2xl border border-blue-100 bg-surface p-5 shadow-xs transition hover:border-blue-400 dark:border-border"
+              className="group flex flex-col justify-between rounded-2xl border border-brand-100 bg-surface p-5 shadow-xs transition hover:border-brand-400 dark:border-border"
             >
               <div>
-                <span className="text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-sky-400">
+                <span className="text-xs font-bold tracking-wider text-brand-600 uppercase dark:text-flame-400">
                   Hồ sơ & Hợp đồng
                 </span>
                 <h3 className="mt-1 text-base font-extrabold text-fg group-hover:text-primary">
@@ -204,10 +204,10 @@ function DashboardContent() {
 
             <Link
               href="/admin/residence/finance"
-              className="group flex flex-col justify-between rounded-2xl border border-blue-100 bg-surface p-5 shadow-xs transition hover:border-blue-400 dark:border-border"
+              className="group flex flex-col justify-between rounded-2xl border border-brand-100 bg-surface p-5 shadow-xs transition hover:border-brand-400 dark:border-border"
             >
               <div>
-                <span className="text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-sky-400">
+                <span className="text-xs font-bold tracking-wider text-brand-600 uppercase dark:text-flame-400">
                   Tài chính & Công nợ
                 </span>
                 <h3 className="mt-1 text-base font-extrabold text-fg group-hover:text-primary">

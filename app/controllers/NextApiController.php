@@ -538,6 +538,7 @@ class NextApiController extends ApiController
             'createdAt' => $user['created_at'] ?? null,
             'bio' => $user['bio'] ?? '', 'university' => $user['university'] ?? '',
             'dormitoryAddress' => $user['dormitory_address'] ?? '',
+            'residence' => \App\Models\ResidentStatus::publicFields($id, (new \App\Models\ResidentStatus())->buildingsFor([$id])),
             'socialContact' => $user['social_contact'] ?? '', 'availableTime' => $user['available_time'] ?? '',
             'averageRating' => $stats['avg'], 'ratingCount' => $stats['count'],
             'reviews' => array_map(static fn(array $r): array => [
@@ -837,7 +838,8 @@ class NextApiController extends ApiController
     {
         $user = $this->requireUser();
         $rows = (new Conversation())->getByUser((int)$user['id']);
-        $this->success(array_map(fn(array $c): array => $this->conversationDto($c, (int)$user['id']), $rows));
+        $buildings = (new \App\Models\ResidentStatus())->buildingsFor([...array_column($rows, 'buyer_id'), ...array_column($rows, 'seller_id')]);
+        $this->success(array_map(fn(array $c): array => $this->conversationDto($c, (int)$user['id'], $buildings), $rows));
     }
 
     public function startConversation(): void
@@ -1466,6 +1468,10 @@ class NextApiController extends ApiController
             'id' => (int)$user['id'], 'name' => $user['name'],
             'email' => $user['email'], 'role' => $user['role'],
             'roles' => (new \App\Models\AccessControl())->rolesForUser((int)$user['id']),
+            // "Cư dân KTX" / "Ngoài KTX" badge in the header, from the assigned bed.
+            'residence' => ($user['role'] ?? '') === 'student'
+                ? (new \App\Models\ResidentStatus())->forUser((int)$user['id'])
+                : null,
         ];
     }
 
@@ -1545,9 +1551,11 @@ class NextApiController extends ApiController
         ];
     }
 
-    private function conversationDto(array $c, int $userId): array
+    private function conversationDto(array $c, int $userId, ?array $buildings = null): array
     {
         $isBuyer = (int)$c['buyer_id'] === $userId;
+        $otherId = $isBuyer ? (int)$c['seller_id'] : (int)$c['buyer_id'];
+        $buildings ??= (new \App\Models\ResidentStatus())->buildingsFor([$otherId]);
         return [
             'id' => (int)$c['id'], 'ownerId' => $userId,
             // The viewer's side of the deal: only the buyer may send price offers.
@@ -1555,6 +1563,8 @@ class NextApiController extends ApiController
             'productId' => (int)$c['product_id'], 'productTitle' => $c['product_title'],
             'otherUserId' => $isBuyer ? (int)$c['seller_id'] : (int)$c['buyer_id'],
             'otherUserName' => $isBuyer ? $c['seller_name'] : $c['buyer_name'],
+            'otherUserResident' => isset($buildings[$otherId]),
+            'otherUserBuilding' => $buildings[$otherId] ?? null,
             'lastMessage' => $c['last_message'] ?? '',
             'updatedAt' => $c['last_message_at'] ?? $c['created_at'],
             'unreadCount' => (int)$c['unread_count'],

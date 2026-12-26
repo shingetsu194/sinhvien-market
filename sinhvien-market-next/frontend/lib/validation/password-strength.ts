@@ -6,7 +6,7 @@ export interface PasswordStrength {
 }
 
 const LABELS = ["", "Yếu", "Trung bình", "Khá mạnh", "Mạnh"] as const;
-const COLORS = ["", "#ef4444", "#f59e0b", "#3b82f6", "#10b981"] as const;
+const COLORS = ["", "#ef4444", "#f59e0b", "#ef5a2f", "#10b981"] as const;
 
 export function getPasswordStrength(value: string): PasswordStrength {
   let score = 0;

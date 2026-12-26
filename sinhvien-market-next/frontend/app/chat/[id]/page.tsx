@@ -28,6 +28,7 @@ import {
   type ConversationSummary,
 } from "@/lib/api/user-flows";
 import { UserAvatar } from "@/components/ui/UserAvatar";
+import { ResidentBadge } from "@/components/ui/ResidenceBadge";
 
 function formatMessageTime(value: string): string {
   if (/^\d{1,2}:\d{2}$/.test(value)) return value;
@@ -236,8 +237,13 @@ function ConversationContent() {
             size="md"
           />
           <div className="min-w-0 flex-1">
-            <p className="truncate font-bold text-fg">
-              {conversation?.otherUserName ?? "Đang tải..."}
+            <p className="flex min-w-0 items-center gap-1.5 font-bold text-fg">
+              <span className="truncate">{conversation?.otherUserName ?? "Đang tải..."}</span>
+              <ResidentBadge
+                size="xs"
+                resident={conversation?.otherUserResident}
+                building={conversation?.otherUserBuilding}
+              />
             </p>
             <p className="flex items-center gap-1 truncate text-xs text-muted">
               <PackageOpen className="h-3 w-3" />

@@ -38,11 +38,11 @@ const STATUS: Record<UserListing["status"], { label: string; className: string }
   },
   sold: {
     label: "Đã bán",
-    className: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    className: "bg-brand-500/10 text-brand-700 dark:text-brand-300",
   },
   cancelled: {
     label: "Đã gỡ",
-    className: "bg-slate-500/10 text-slate-600 dark:text-slate-300",
+    className: "bg-stone-500/10 text-stone-600 dark:text-stone-300",
   },
 };
 
@@ -185,9 +185,9 @@ function MyListingsContent() {
             return (
               <article
                 key={listing.id}
-                className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-xs transition hover:border-blue-300 sm:flex-row sm:items-center"
+                className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-xs transition hover:border-brand-300 sm:flex-row sm:items-center"
               >
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-blue-50/60 text-primary dark:bg-surface-2">
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-brand-50/60 text-primary dark:bg-surface-2">
                   {listing.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

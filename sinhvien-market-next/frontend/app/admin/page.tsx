@@ -84,8 +84,8 @@ function DashboardContent() {
       label: "Tổng người dùng",
       value: (stats?.totalUsers ?? 0).toLocaleString("vi-VN"),
       icon: Users,
-      bg: "from-blue-500 to-sky-500",
-      shadow: "shadow-blue-500/40",
+      bg: "from-brand-500 to-flame-500",
+      shadow: "shadow-brand-500/40",
       badge: "Tài khoản",
       trend: "+12%",
     },
@@ -111,7 +111,7 @@ function DashboardContent() {
       label: "Giao dịch hôm nay",
       value: (stats?.txToday ?? 0).toLocaleString("vi-VN"),
       icon: Receipt,
-      bg: "from-cyan-500 to-blue-500",
+      bg: "from-cyan-500 to-brand-500",
       shadow: "shadow-cyan-500/40",
       badge: "Hôm nay",
       trend: "+8%",
@@ -122,8 +122,8 @@ function DashboardContent() {
     {
       href: "/admin/users",
       icon: Users,
-      bg: "from-blue-500 to-sky-500",
-      shadow: "shadow-blue-500/40",
+      bg: "from-brand-500 to-flame-500",
+      shadow: "shadow-brand-500/40",
       title: "Người dùng",
       desc: "Xem & khóa TK",
     },
@@ -138,7 +138,7 @@ function DashboardContent() {
     {
       href: "/admin/categories",
       icon: Tags,
-      bg: "from-cyan-500 to-blue-500",
+      bg: "from-cyan-500 to-brand-500",
       shadow: "shadow-cyan-500/40",
       title: "Danh mục",
       desc: "CRUD danh mục",
@@ -154,16 +154,16 @@ function DashboardContent() {
     {
       href: "/admin/giveaways",
       icon: Gift,
-      bg: "from-sky-500 to-orange-500",
-      shadow: "shadow-sky-500/40",
+      bg: "from-flame-500 to-orange-500",
+      shadow: "shadow-flame-500/40",
       title: "Giveaway",
       desc: "Tổ chức & quay số",
     },
     {
       href: "/admin/audit-log",
       icon: FileText,
-      bg: "from-slate-500 to-slate-600",
-      shadow: "shadow-slate-500/40",
+      bg: "from-stone-500 to-stone-600",
+      shadow: "shadow-stone-500/40",
       title: "Nhật ký",
       desc: "Lịch sử admin",
     },
@@ -179,7 +179,7 @@ function DashboardContent() {
           {loadError}
         </div>
       )}
-      <div className="relative mb-8 flex flex-col items-center justify-between gap-6 overflow-hidden rounded-[24px] bg-gradient-to-br from-blue-700 via-blue-600 to-sky-600 p-8 shadow-[0_16px_44px_rgba(37,99,235,0.22)] md:flex-row md:p-10">
+      <div className="relative mb-8 flex flex-col items-center justify-between gap-6 overflow-hidden rounded-[24px] bg-gradient-to-br from-brand-700 via-brand-600 to-flame-600 p-8 shadow-[0_16px_44px_rgba(204,59,24,0.22)] md:flex-row md:p-10">
         <div className="pointer-events-none absolute -top-[100px] right-[50px] h-[350px] w-[350px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.2)_0%,transparent_65%)]" />
         <div className="pointer-events-none absolute -bottom-[80px] left-[20%] h-[250px] w-[250px] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.25)_0%,transparent_65%)]" />
 
@@ -279,7 +279,7 @@ function DashboardContent() {
             </div>
             <Link
               href="/admin/products"
-              className="flex items-center gap-1.5 text-sm font-bold text-blue-500 no-underline transition-all hover:gap-2.5"
+              className="flex items-center gap-1.5 text-sm font-bold text-brand-500 no-underline transition-all hover:gap-2.5"
             >
               Xem tất cả <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -298,7 +298,7 @@ function DashboardContent() {
                       ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
                       : p.type === "exchange"
                         ? "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300"
-                        : "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300";
+                        : "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300";
                   const typeText =
                     p.type === "auction"
                       ? "⚡ Đấu giá"
@@ -337,14 +337,14 @@ function DashboardContent() {
         <div className="overflow-hidden rounded-[20px] border-[1.5px] border-border bg-surface shadow-xs">
           <div className="flex items-center justify-between border-b-[1.5px] border-border bg-surface-2/40 px-6 py-5">
             <div className="flex items-center gap-3 text-base font-extrabold text-fg">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-brand-500 text-white">
                 <Receipt className="h-4 w-4" aria-hidden="true" />
               </div>
               Giao dịch mới nhất
             </div>
             <Link
               href="/admin/reports"
-              className="flex items-center gap-1.5 text-sm font-bold text-blue-500 no-underline transition-all hover:gap-2.5"
+              className="flex items-center gap-1.5 text-sm font-bold text-brand-500 no-underline transition-all hover:gap-2.5"
             >
               Báo cáo <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -364,7 +364,7 @@ function DashboardContent() {
                       key={t.id}
                       className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-surface-2/50"
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 text-sm font-extrabold text-white">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-brand-500 text-sm font-extrabold text-white">
                         {t.buyerName.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1">

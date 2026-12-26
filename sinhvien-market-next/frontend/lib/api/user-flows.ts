@@ -89,6 +89,9 @@ export interface ConversationSummary {
   productTitle: string;
   otherUserId: number;
   otherUserName: string;
+  /** Chat partner lives in the dormitory (building only); absent in mock data. */
+  otherUserResident?: boolean;
+  otherUserBuilding?: string | null;
   lastMessage: string;
   updatedAt: string;
   unreadCount: number;
@@ -610,6 +613,15 @@ export interface PriceAdvice {
   market?: PriceMarket | null;
   /** Why parts were skipped (AI busy, quota), in Vietnamese. */
   notes?: string[];
+  /** New-listing advice: whether a photo was sent; without one, imageHint asks for it. */
+  imageProvided?: boolean;
+  imageHint?: string | null;
+  /** What the AI did, in order: scan the photo, look up the market price, blend with the platform. */
+  steps?: {
+    scan: "done" | "skipped" | "failed" | "mismatch";
+    market: "done" | "estimate" | "skipped" | "failed";
+    blend: "done";
+  };
   /** "Định giá … – Nguồn: Hệ thống AI Gemini (…) + N món tương tự trên SinhVienMarket + …" */
   attribution?: string | null;
 }
@@ -650,8 +662,8 @@ export async function getPriceAdvice(
 ): Promise<PriceAdvice> {
   requireUser(user);
   if (!USE_MOCK) {
-    // An image scan plus a market look-up can take ~30 s when Gemini is slow.
-    return apiRequest<PriceAdvice>("/marketplace/price-advice", { method: "POST", body: input, timeoutMs: 60_000 });
+    // Photo scan (up to 25 s) + market look-up (up to 32 s) when Gemini is slow: wait up to 75 s.
+    return apiRequest<PriceAdvice>("/marketplace/price-advice", { method: "POST", body: input, timeoutMs: 75_000 });
   }
   throw new ApiError("NOT_IMPLEMENTED", "Trợ lý trả giá cần backend PHP đã kết nối.", { status: 501 });
 }

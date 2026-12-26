@@ -150,7 +150,7 @@ function MeetingPointsAdminContent() {
                   <td className="pr-3">{p.openTime && p.closeTime ? `${p.openTime}–${p.closeTime}` : "Cả ngày"}</td>
                   <td className="pr-3">
                     {p.hasGuard && <ShieldCheck className="mr-1 inline h-4 w-4 text-emerald-600" aria-label="Có bảo vệ" />}
-                    {p.hasCamera && <Camera className="inline h-4 w-4 text-sky-600" aria-label="Có camera" />}
+                    {p.hasCamera && <Camera className="inline h-4 w-4 text-flame-600" aria-label="Có camera" />}
                   </td>
                   <td className="pr-3">{p.active ? "Đang dùng" : "Tạm ẩn"}</td>
                   <td className="space-x-2 text-right text-xs font-bold whitespace-nowrap">

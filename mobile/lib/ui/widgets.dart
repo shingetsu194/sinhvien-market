@@ -6,6 +6,7 @@ import '../api/models.dart';
 import '../config.dart';
 import '../state/session.dart';
 import 'format.dart';
+import 'residence_badge.dart';
 import 'theme.dart';
 
 /// Photo from the API (`/products/image?id=N`), with a grey placeholder while loading/failing.
@@ -79,6 +80,17 @@ class ProductCard extends StatelessWidget {
                     child: _Badge(
                       product.type == 'auction' ? 'Đấu giá' : 'Trao đổi',
                       product.type == 'auction' ? Brand.buy : Brand.safe,
+                    ),
+                  ),
+                // Seller lives in the dormitory or not: visible before opening the listing.
+                if (product.sellerResident != null)
+                  Positioned(
+                    left: 6,
+                    right: 6,
+                    bottom: 6,
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: ResidentBadge(resident: product.sellerResident, building: product.sellerBuilding, dense: true),
                     ),
                   ),
               ]),

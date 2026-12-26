@@ -34,12 +34,12 @@ const NOTICE_TYPE_META: Record<
 > = {
   announcement: {
     label: "Thông báo Ban quản lý",
-    badgeCls: "bg-blue-500/15 text-blue-600 dark:text-blue-300",
+    badgeCls: "bg-brand-500/15 text-brand-600 dark:text-brand-300",
     icon: Megaphone,
   },
   event: {
     label: "Sự kiện nội khu",
-    badgeCls: "bg-sky-500/15 text-sky-600 dark:text-sky-300",
+    badgeCls: "bg-flame-500/15 text-flame-600 dark:text-flame-300",
     icon: Calendar,
   },
   rule: {
@@ -207,7 +207,7 @@ function ResidenceAnnouncementsContent() {
           </div>
           <Link
             href="/residence/assistant"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-500/15 px-3.5 py-2 text-xs font-extrabold text-blue-600 transition hover:bg-blue-500/25 dark:text-blue-300"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-brand-500/15 px-3.5 py-2 text-xs font-extrabold text-brand-600 transition hover:bg-brand-500/25 dark:text-brand-300"
           >
             <MessageSquareMore className="h-3.5 w-3.5" />
             Hỏi Trợ lý Nội quy

@@ -57,17 +57,17 @@ export function AdminKtxHeader({
   const pathname = usePathname();
 
   return (
-    <div className="mb-7 overflow-hidden rounded-3xl border border-blue-200/80 bg-linear-to-br from-blue-600 via-blue-700 to-sky-600 p-6 text-white shadow-lg sm:p-7 dark:border-blue-500/30">
+    <div className="mb-7 overflow-hidden rounded-3xl border border-brand-200/80 bg-linear-to-br from-brand-600 via-brand-700 to-flame-600 p-6 text-white shadow-lg sm:p-7 dark:border-brand-500/30">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-extrabold tracking-wider text-blue-50 uppercase">
-            <Building2 className="h-3.5 w-3.5 text-sky-200" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-extrabold tracking-wider text-brand-50 uppercase">
+            <Building2 className="h-3.5 w-3.5 text-flame-200" />
             {badge}
           </span>
           <h2 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
             {title}
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-blue-50/90">{description}</p>
+          <p className="mt-1 max-w-2xl text-sm text-brand-50/90">{description}</p>
         </div>
       </div>
 
@@ -82,14 +82,14 @@ export function AdminKtxHeader({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap transition",
                 active
-                  ? "bg-white text-blue-700 shadow-xs"
-                  : "bg-white/15 text-blue-50 hover:bg-white/25 hover:text-white",
+                  ? "bg-white text-brand-700 shadow-xs"
+                  : "bg-white/15 text-brand-50 hover:bg-white/25 hover:text-white",
               )}
             >
               <Icon
                 className={cn(
                   "h-3.5 w-3.5",
-                  active ? "text-blue-600" : "text-sky-200",
+                  active ? "text-brand-600" : "text-flame-200",
                 )}
               />
               {item.label}

@@ -92,14 +92,14 @@ framedKey: string,
   const center = L.latLng(origin.lat, origin.lng);
   L.circle(center, {
     radius: radiusKm * 1000,
-    color: "#2563eb",
+    color: "#cc3b18",
     weight: 1.5,
     dashArray: "6 6",
-    fillColor: "#2563eb",
+    fillColor: "#cc3b18",
     fillOpacity: 0.05,
     interactive: false,
   }).addTo(group);
-  L.circleMarker(center, { radius: 8, color: "#ffffff", weight: 3, fillColor: "#2563eb", fillOpacity: 1 })
+  L.circleMarker(center, { radius: 8, color: "#ffffff", weight: 3, fillColor: "#cc3b18", fillOpacity: 1 })
     .bindTooltip(origin.source === "device" ? "Vị trí hiện tại của bạn" : `Chỗ ở của bạn: ${origin.label}`)
     .addTo(group);
 

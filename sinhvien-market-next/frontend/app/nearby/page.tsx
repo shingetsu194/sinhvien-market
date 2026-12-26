@@ -139,7 +139,7 @@ function NearbyContent() {
           <NearbyMap result={result} selectedBuildingId={buildingId} onSelectBuilding={setBuildingId} />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2.5 text-xs text-muted">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow" /> {result.origin.label}
+              <span className="h-3 w-3 rounded-full border-2 border-white bg-brand-600 shadow" /> {result.origin.label}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="rounded-full bg-violet-600 px-1.5 text-[10px] font-black text-white">12</span> Tòa KTX có đồ (số món)

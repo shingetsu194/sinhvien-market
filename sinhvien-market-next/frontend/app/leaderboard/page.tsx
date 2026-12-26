@@ -14,7 +14,7 @@ import { UserAvatar } from "@/components/ui/UserAvatar";
 
 const rankStyles: Record<number, { label: string; tone: string }> = {
   1: { label: "Hạng 1", tone: "border-amber-400 bg-amber-400/15 text-amber-500" },
-  2: { label: "Hạng 2", tone: "border-slate-400 bg-slate-400/15 text-slate-500" },
+  2: { label: "Hạng 2", tone: "border-stone-400 bg-stone-400/15 text-stone-500" },
   3: { label: "Hạng 3", tone: "border-orange-500 bg-orange-500/15 text-orange-600" },
 };
 
@@ -84,21 +84,21 @@ function LeaderboardContent() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
-      <header className="relative mb-8 overflow-hidden rounded-3xl border border-blue-200/80 bg-gradient-to-br from-blue-600 via-blue-700 to-sky-600 px-6 py-10 text-center text-white shadow-lg sm:py-14 dark:border-blue-500/30">
+      <header className="relative mb-8 overflow-hidden rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-600 via-brand-700 to-flame-600 px-6 py-10 text-center text-white shadow-lg sm:py-14 dark:border-brand-500/30">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-white/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-sky-300/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-flame-300/20 blur-3xl"
         />
         <div className="relative">
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-sm">
-            <Trophy className="h-7 w-7 text-sky-200" />
+            <Trophy className="h-7 w-7 text-flame-200" />
           </div>
           <h1 className="text-3xl font-black sm:text-4xl">Bảng xếp hạng Sinh viên</h1>
-          <p className="mt-2 text-sm text-blue-50/90 sm:text-base">
+          <p className="mt-2 text-sm text-brand-50/90 sm:text-base">
             Tôn vinh những người bán uy tín và đóng góp tích cực trong cộng đồng KTX
           </p>
         </div>
@@ -167,7 +167,7 @@ function LeaderboardContent() {
                     <span className="max-w-40 truncate">{seller.name}</span>
                     {seller.isStudentVerified && (
                       <BadgeCheck
-                        className="h-4 w-4 shrink-0 text-sky-500"
+                        className="h-4 w-4 shrink-0 text-flame-500"
                         aria-label="Sinh viên đã xác thực"
                       />
                     )}
@@ -204,7 +204,7 @@ function LeaderboardContent() {
                         <span className="flex items-center gap-1 truncate text-sm font-bold text-fg">
                           {seller.name}
                           {seller.isStudentVerified && (
-                            <BadgeCheck className="h-4 w-4 shrink-0 text-sky-500" />
+                            <BadgeCheck className="h-4 w-4 shrink-0 text-flame-500" />
                           )}
                         </span>
                         <span className="mt-1 block text-xs text-muted">
@@ -227,8 +227,8 @@ function LeaderboardContent() {
           )}
 
           {!loadingUser && user && (
-            <section className="flex flex-wrap items-center gap-4 rounded-2xl border-2 border-blue-500/30 bg-blue-500/5 p-5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-2xl">
+            <section className="flex flex-wrap items-center gap-4 rounded-2xl border-2 border-brand-500/30 bg-brand-500/5 p-5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-2xl">
                 🎯
               </div>
               <div className="min-w-0 flex-1">

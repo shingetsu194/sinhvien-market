@@ -177,10 +177,14 @@ const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, name + ".p
     const box = sp.getByRole("searchbox").or(sp.getByPlaceholder(/Tìm|tìm/)).first();
     await box.fill("nồi cơm điện cho phòng ký túc xá");
     await box.press("Enter");
-    await sp.getByText(/Nồi cơm điện/).first().waitFor({ timeout: 25000 });
+    // Wait for the real result cards, not any "Nồi cơm điện" text on the page (24/12: the old wait matched
+    // too early and the screenshot caught the loading skeleton).
+    const results = sp.getByTestId("smart-results");
+    await results.getByText(/Nồi cơm điện/i).first().waitFor({ timeout: 25000 });
     await sp.waitForTimeout(1500);
     await shot(sp, "04-tim-kiem-ai");
-    return "kết quả có 'Nồi cơm điện'";
+    const n = await results.locator(":scope > *").count();
+    return `kết quả có 'Nồi cơm điện' (${n} thẻ)`;
   });
 
   // ------------------------------------------------------------ 3. Báo cáo tin đăng
@@ -409,7 +413,7 @@ const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, name + ".p
     await sp.locator("main input[type=file]").first().setInputFiles(IMAGE);
     await sp.getByRole("button", { name: /Gợi ý giá bán/ }).click();
     const box = sp.getByTestId("price-suggestion");
-    await box.waitFor({ timeout: 60000 });
+    await box.waitFor({ timeout: 80000 });
     await box.scrollIntoViewIfNeeded();
     await shot(sp, "25-goi-y-gia-ban");
     const price = await sp.locator("input[type=number]").first().inputValue();
@@ -787,6 +791,12 @@ const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, name + ".p
       const article = mp.locator("article", { hasText: title });
       const thumb = article.getByAltText("Ảnh banner sự kiện");
       await thumb.waitFor({ timeout: 10000 });
+      // The <img> appears before its bytes arrive: wait for load/error (max 10 s) before measuring.
+      await thumb.evaluate((img) => (img.complete && img.naturalWidth > 0) ? null : new Promise((done) => {
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
+        setTimeout(done, 10000);
+      }));
       const width = await thumb.evaluate((img) => img.naturalWidth);
       await shot(mp, "w12-admin-banner-su-kien");
       if (width < 800) throw new Error(`ảnh thu nhỏ rộng ${width}px`);
@@ -872,6 +882,101 @@ const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, name + ".p
       return "ẩn ở /chat";
     });
     await fctx.close();
+  }
+
+  // ------------------------------------------------------------ W13 (24/12). Cư dân KTX & gợi ý giá theo ảnh
+  group = "UI-W13. Nhận diện cư dân KTX, gợi ý giá theo ảnh, giao diện mới";
+  console.log("\n=== " + group + " ===");
+  {
+    const rctx = await browser.newContext({ viewport: { width: 1366, height: 860 } });
+    await apiLogin(rctx, ACC.u02.email);
+    const rp = await rctx.newPage();
+    watch(rp, spIssues);
+    await step("Cư dân KTX: vừa mở web đã thấy chip 'KTX · Tòa …' trên thanh menu", async () => {
+      await rp.goto(BASE + "/", { waitUntil: "networkidle" });
+      const chip = rp.locator("[data-testid=my-residence-chip]:visible").first();
+      await chip.waitFor({ timeout: 15000 });
+      const status = await chip.getAttribute("data-status");
+      const text = (await chip.innerText()).trim();
+      const greet = (await rp.getByTestId("home-residence-greeting").innerText()).replace(/\s+/g, " ");
+      await shot(rp, "w13-cu-dan-trang-chu");
+      if (status !== "resident" || !/KTX/.test(text)) throw new Error(`${status} ${text}`);
+      return `${text} · ${greet.slice(0, 90)}`;
+    });
+    await step("Thẻ sản phẩm ghi rõ người bán 'Cư dân KTX · Tòa …' hoặc 'Ngoài KTX'", async () => {
+      await rp.goto(BASE + "/products", { waitUntil: "networkidle" });
+      const yes = await rp.locator("[data-testid=product-list] [data-testid=resident-badge][data-resident=yes]").count();
+      const no = await rp.locator("[data-testid=product-list] [data-testid=resident-badge][data-resident=no]").count();
+      await shot(rp, "w13-the-san-pham-huy-hieu");
+      if (!yes || !no) throw new Error(`cư dân=${yes} ngoài=${no}`);
+      return `${yes} tin của cư dân, ${no} tin ngoài KTX`;
+    });
+    await step("Gợi ý giá khi CHƯA có ảnh: vẫn gợi ý + nhắc 'thêm ảnh sẽ đánh giá tốt hơn'", async () => {
+      await rp.goto(BASE + "/products/create", { waitUntil: "networkidle" });
+      await rp.getByPlaceholder(/Giáo trình Giải tích/).fill("Nồi cơm điện mini 1L");
+      const sel = rp.locator("select").first();
+      await sel.selectOption((await sel.locator("option").nth(1).getAttribute("value")) || "");
+      await rp.getByRole("button", { name: /Gợi ý giá bán/ }).click();
+      const box = rp.getByTestId("price-suggestion");
+      await box.waitFor({ timeout: 80000 });
+      const hint = (await rp.getByTestId("price-image-hint").innerText()).replace(/\s+/g, " ");
+      // 24/12: user-facing wording speaks as "chúng tôi", not "AI".
+      if (/\bAI\b/.test(hint) || !/chúng tôi/.test(hint)) throw new Error(`câu nhắc còn chữ AI: ${hint.slice(0, 80)}`);
+      const scanState = await rp.locator("[data-testid=price-steps] [data-step=scan]").getAttribute("data-state");
+      await box.scrollIntoViewIfNeeded();
+      await rp.waitForTimeout(700);
+      await shot(rp, "w13-goi-y-gia-chua-co-anh");
+      if (scanState !== "skipped" || !/ảnh/.test(hint)) throw new Error(`scan=${scanState} ${hint.slice(0, 80)}`);
+      return `bước 1 = bỏ qua · ${hint.slice(0, 100)}`;
+    });
+    await step("Bấm 'Thêm ảnh để đánh giá lại': hệ thống quét ảnh TRƯỚC rồi mới định giá", async () => {
+      const [chooser] = await Promise.all([
+        rp.waitForEvent("filechooser"),
+        rp.getByRole("button", { name: /Thêm ảnh để đánh giá lại/ }).click(),
+      ]);
+      await chooser.setFiles(IMAGE);
+      const scanning = rp.getByTestId("price-scanning");
+      await scanning.waitFor({ timeout: 10000 });
+      await scanning.scrollIntoViewIfNeeded();
+      await shot(rp, "w13-ai-dang-quet-anh");
+      const box = rp.getByTestId("price-suggestion");
+      await box.waitFor({ timeout: 80000 });
+      const scanState = await rp.locator("[data-testid=price-steps] [data-step=scan]").getAttribute("data-state");
+      const hint = await rp.getByTestId("price-image-hint").count();
+      await box.scrollIntoViewIfNeeded();
+      await rp.waitForTimeout(700);
+      await shot(rp, "w13-goi-y-gia-co-anh");
+      if (!["done", "mismatch", "failed"].includes(scanState) || hint) throw new Error(`scan=${scanState} hint=${hint}`);
+      return `bước 1 quét ảnh = ${scanState}`;
+    });
+    await step("Đổi giao diện tối: nút mặt trăng chuyển cả trang sang nền tối", async () => {
+      await rp.goto(BASE + "/", { waitUntil: "networkidle" });
+      await rp.getByTestId("theme-toggle").first().click();
+      await rp.waitForTimeout(900);
+      const dark = await rp.evaluate(() => document.documentElement.classList.contains("dark"));
+      await shot(rp, "w13-giao-dien-toi");
+      await rp.getByTestId("theme-toggle").first().click();
+      await rp.waitForTimeout(700);
+      if (!dark) throw new Error("không có class dark");
+      return "sáng → tối → sáng";
+    });
+    await rctx.close();
+
+    const octx = await browser.newContext({ viewport: { width: 1366, height: 860 } });
+    await apiLogin(octx, "kimngan.ho@example.com");
+    const op = await octx.newPage();
+    watch(op, spIssues);
+    await step("Sinh viên ngoài KTX: chip 'Ngoài KTX' màu xám, phân biệt ngay với cư dân", async () => {
+      await op.goto(BASE + "/", { waitUntil: "networkidle" });
+      const chip = op.locator("[data-testid=my-residence-chip]:visible").first();
+      await chip.waitFor({ timeout: 15000 });
+      const status = await chip.getAttribute("data-status");
+      const text = (await chip.innerText()).trim();
+      await shot(op, "w13-ngoai-ktx-trang-chu");
+      if (status !== "outside" || text !== "Ngoài KTX") throw new Error(`${status} ${text}`);
+      return text;
+    });
+    await octx.close();
   }
 
   record(spIssues.length + bpIssues.length === 0, "Không có lỗi JS/API 5xx trong các luồng thao tác", [...spIssues, ...bpIssues].slice(0, 4).join(" | "));

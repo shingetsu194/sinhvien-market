@@ -40,7 +40,7 @@ function StrikeStatusBadge({ count }: { count: number }) {
   }
   if (count === 1) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500 px-4 py-2 text-sm font-bold text-white shadow-xs">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-flame-500 px-4 py-2 text-sm font-bold text-white shadow-xs">
         <Info className="h-4 w-4" aria-hidden="true" />
         Đã cảnh cáo
       </span>

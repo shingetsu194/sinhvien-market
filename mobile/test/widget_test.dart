@@ -6,6 +6,7 @@ import 'package:sinhvien_market/main.dart';
 import 'package:sinhvien_market/screens/login_screen.dart';
 import 'package:sinhvien_market/screens/product_screen.dart';
 import 'package:sinhvien_market/ui/format.dart';
+import 'package:sinhvien_market/ui/residence_badge.dart';
 import 'package:sinhvien_market/ui/theme.dart';
 import 'package:sinhvien_market/ui/widgets.dart';
 
@@ -154,6 +155,56 @@ void main() {
       await tester.pump();
       expect(find.text('Nhập email và mật khẩu.'), findsOneWidget);
       expect(find.text('Đăng ký trên web'), findsOneWidget);
+    });
+  });
+
+  group('residence badge (Cư dân KTX / Ngoài KTX)', () {
+    AppUser student(Map<String, dynamic>? residence, {List<String> roles = const ['student']}) => AppUser.fromJson({
+          'id': 7,
+          'name': 'Lê Hoàng Nam',
+          'email': 'nam@example.test',
+          'role': 'student',
+          'roles': roles,
+          'residence': residence,
+        });
+
+    test('own status follows the assigned bed, with room and end date', () {
+      final look = residenceLook(student({
+        'status': 'resident',
+        'buildingName': 'Tòa A',
+        'buildingCode': 'KTX-A',
+        'roomNumber': 'A203',
+        'until': '2027-06-30',
+      }))!;
+      expect(look.label, 'Cư dân KTX · Tòa A');
+      expect(look.short, 'KTX · Tòa A');
+      expect(look.detail, 'Phòng A203 · ở đến 30/6/2027');
+    });
+
+    test('pending, outside, dormitory staff and admins', () {
+      expect(residenceLook(student({'status': 'pending'}))!.label, 'Chờ xếp phòng KTX');
+      expect(residenceLook(student({'status': 'outside'}))!.label, 'Ngoài KTX');
+      expect(residenceLook(student(null))!.label, 'Ngoài KTX');
+      expect(residenceLook(student({'status': 'outside'}, roles: ['student', 'dorm_manager']))!.label, 'Ban quản lý KTX');
+      expect(residenceLook(AppUser.fromJson({'id': 1, 'name': 'Admin', 'email': 'a@x', 'role': 'admin'})), isNull);
+      expect(residenceLook(null), isNull);
+    });
+
+    testWidgets('product card shows the seller badge only when the server sent it', (tester) async {
+      Future<void> pump(Map<String, dynamic> json) => tester.pumpWidget(MaterialApp(
+            theme: buildTheme(),
+            home: Scaffold(body: SizedBox(width: 180, height: 300, child: ProductCard(Product.fromJson(json)))),
+          ));
+      await pump({..._product, 'sellerResident': true, 'sellerBuilding': 'Tòa A'});
+      expect(find.text('Cư dân KTX · Tòa A'), findsOneWidget);
+      expect(find.byKey(const ValueKey('resident-badge-yes')), findsOneWidget);
+
+      await pump({..._product, 'sellerResident': false, 'sellerBuilding': null});
+      expect(find.text('Ngoài KTX'), findsOneWidget);
+
+      await pump(_product); // older server without the field: no badge at all
+      expect(find.byKey(const ValueKey('resident-badge-yes')), findsNothing);
+      expect(find.byKey(const ValueKey('resident-badge-no')), findsNothing);
     });
   });
 }

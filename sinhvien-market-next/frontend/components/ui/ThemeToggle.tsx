@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -21,8 +21,7 @@ const getServerSnapshot = () => false;
 export function ThemeToggle({ className }: { className?: string }) {
   const dark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  function toggle() {
-    const next = !dark;
+  function apply(next: boolean) {
     document.documentElement.classList.toggle("dark", next);
     try {
       // Chỉ lưu lựa chọn giao diện, không lưu dữ liệu nhạy cảm.
@@ -32,10 +31,49 @@ export function ThemeToggle({ className }: { className?: string }) {
     }
   }
 
+  // Giao diện mới lan ra thành vòng tròn từ chính nút bấm (View Transitions API).
+  // Trình duyệt chưa hỗ trợ hoặc người dùng bật "giảm chuyển động" thì đổi ngay, không hiệu ứng.
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
+    const next = !dark;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof document.startViewTransition !== "function") {
+      apply(next);
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+    const transition = document.startViewTransition(() => apply(next));
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      })
+      .catch(() => {
+        /* chuyển cảnh bị bỏ qua: giao diện đã đổi xong */
+      });
+  }
+
   return (
     <button
       type="button"
       onClick={toggle}
+      data-testid="theme-toggle"
       aria-label={dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
       aria-pressed={dark}
       suppressHydrationWarning
@@ -46,9 +84,9 @@ export function ThemeToggle({ className }: { className?: string }) {
       )}
     >
       {dark ? (
-        <Sun className="h-4 w-4" aria-hidden="true" />
+        <Sun key="sun" className="svm-icon-swap h-4 w-4" aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4" aria-hidden="true" />
+        <Moon key="moon" className="svm-icon-swap h-4 w-4" aria-hidden="true" />
       )}
     </button>
   );

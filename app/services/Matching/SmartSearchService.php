@@ -380,6 +380,8 @@ class SmartSearchService
             'sellerName' => (string)$p['seller_name'],
             'sellerVerified' => (bool)$p['seller_verified'],
             'sellerBuildingName' => $p['seller_building_name'],
+            'sellerResident' => $p['seller_building_name'] !== null,
+            'sellerBuilding' => $p['seller_building_name'],
             'imageUrl' => (int)$p['has_image'] === 1
                 ? '/products/image?id=' . $id : null, // relative, through the Next.js rewrite
             'createdAt' => $p['created_at'] ?? null,

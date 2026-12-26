@@ -12,7 +12,7 @@ const vnd = (value: number) =>
 
 const VERDICT: Record<NonNullable<PriceAdvice["verdict"]>, { label: string; className: string }> = {
   cheap: { label: "Giá đang rẻ hơn mặt bằng", className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" },
-  fair: { label: "Giá hợp lý", className: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
+  fair: { label: "Giá hợp lý", className: "bg-flame-500/10 text-flame-700 dark:text-flame-300" },
   high: { label: "Giá đang cao hơn mặt bằng", className: "bg-amber-500/10 text-amber-700 dark:text-amber-300" },
 };
 

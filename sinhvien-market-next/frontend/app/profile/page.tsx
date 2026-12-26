@@ -368,11 +368,11 @@ function ProfileContent() {
               name={profile.name}
               src={profile.avatarDataUrl}
               size="2xl"
-              className="mx-auto border-4 border-white shadow-md dark:border-slate-800"
+              className="mx-auto border-4 border-white shadow-md dark:border-stone-800"
             />
             <h2 className="mt-3 font-extrabold text-fg">{profile.name}</h2>
             <p className="mt-0.5 truncate text-xs text-muted">{profile.email}</p>
-            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3 py-1 text-xs font-bold text-blue-600 dark:text-blue-300">
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-600 dark:text-brand-300">
               <ShieldCheck className="h-3.5 w-3.5" />
               {profile.rankName}
             </span>
@@ -452,7 +452,7 @@ function ProfileContent() {
                     name={profile.name}
                     src={profile.avatarDataUrl}
                     size="2xl"
-                    className="border-4 border-white shadow-md dark:border-slate-800"
+                    className="border-4 border-white shadow-md dark:border-stone-800"
                   />
                   <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary px-4 py-2.5 text-sm font-bold text-primary transition hover:bg-primary hover:text-white">
                     {avatarSaving ? (
@@ -598,7 +598,7 @@ function ProfileContent() {
                     Dùng mật khẩu hiện tại để xác nhận thay đổi.
                   </p>
                 </div>
-                <form className="space-y-4 p-5" onSubmit={savePassword}>
+                <form method="post" className="space-y-4 p-5" onSubmit={savePassword}>
                   <Field label="Mật khẩu hiện tại">
                     <input
                       required
@@ -665,7 +665,7 @@ function ProfileContent() {
                     Dùng để khôi phục tài khoản khi quên mật khẩu.
                   </p>
                 </div>
-                <form className="space-y-4 p-5" onSubmit={saveSecurityQuestion}>
+                <form method="post" className="space-y-4 p-5" onSubmit={saveSecurityQuestion}>
                   {profile.securityQuestion && (
                     <p className="rounded-xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
                       Đã thiết lập:{" "}

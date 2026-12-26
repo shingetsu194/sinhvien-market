@@ -519,15 +519,15 @@ function OperationsContent() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2 text-xs font-bold">
-          <span className="rounded-xl border border-blue-100 bg-surface px-3.5 py-2 text-fg">
+          <span className="rounded-xl border border-brand-100 bg-surface px-3.5 py-2 text-fg">
             Giường trống:{" "}
             <strong className="text-primary">{beds.length}</strong>
           </span>
-          <span className="rounded-xl border border-blue-100 bg-surface px-3.5 py-2 text-fg">
+          <span className="rounded-xl border border-brand-100 bg-surface px-3.5 py-2 text-fg">
             Phiếu sửa chữa:{" "}
             <strong className="text-primary">{requests.length}</strong>
           </span>
-          <span className="rounded-xl border border-blue-100 bg-surface px-3.5 py-2 text-fg">
+          <span className="rounded-xl border border-brand-100 bg-surface px-3.5 py-2 text-fg">
             Mặt bằng dịch vụ:{" "}
             <strong className="text-primary">{rentalSpaces.length}</strong>
           </span>
@@ -557,10 +557,10 @@ function OperationsContent() {
         </p>
       )}
 
-      <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+      <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
               <Building2 className="h-5 w-5" />
             </div>
             <div>
@@ -576,7 +576,7 @@ function OperationsContent() {
           <button
             type="button"
             onClick={startCreate}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-extrabold text-blue-700 transition hover:bg-blue-100 dark:border-border dark:bg-surface-2 dark:text-sky-300"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100 dark:border-border dark:bg-surface-2 dark:text-flame-300"
           >
             <Plus className="h-3.5 w-3.5" />
             Thêm mới
@@ -597,7 +597,7 @@ function OperationsContent() {
                 className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
                   resource === item
                     ? "bg-primary text-white shadow-xs"
-                    : "border border-border bg-bg text-muted hover:border-blue-300 hover:text-fg"
+                    : "border border-border bg-bg text-muted hover:border-brand-300 hover:text-fg"
                 }`}
               >
                 {RESOURCE_LABELS[item]}
@@ -689,7 +689,7 @@ function OperationsContent() {
                 <button
                   type="button"
                   onClick={() => startEdit(row)}
-                  className="cursor-pointer rounded-xl border border-border bg-bg px-3 py-1.5 text-xs font-bold text-fg transition hover:border-blue-300 hover:text-primary"
+                  className="cursor-pointer rounded-xl border border-border bg-bg px-3 py-1.5 text-xs font-bold text-fg transition hover:border-brand-300 hover:text-primary"
                 >
                   Sửa
                 </button>
@@ -706,9 +706,9 @@ function OperationsContent() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+      <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
             <BedDouble className="h-5 w-5" />
           </div>
           <div>
@@ -828,7 +828,7 @@ function OperationsContent() {
                   <button
                     type="button"
                     onClick={() => void moveBed(row)}
-                    className="cursor-pointer rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-extrabold text-blue-700 transition hover:bg-blue-100"
+                    className="cursor-pointer rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-2 text-xs font-extrabold text-brand-700 transition hover:bg-brand-100"
                   >
                     Chuyển
                   </button>
@@ -845,9 +845,9 @@ function OperationsContent() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+      <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
             <Wrench className="h-5 w-5" />
           </div>
           <div>
@@ -965,9 +965,9 @@ function OperationsContent() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+        <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
               <Store className="h-5 w-5" />
             </div>
             <div>
@@ -1104,9 +1104,9 @@ function OperationsContent() {
         </section>
 
         <div className="space-y-6">
-          <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+          <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
@@ -1143,7 +1143,7 @@ function OperationsContent() {
                       <button
                         type="button"
                         onClick={() => void reviewRental(app, "under_review")}
-                        className="cursor-pointer rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-extrabold text-blue-700"
+                        className="cursor-pointer rounded-xl border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-extrabold text-brand-700"
                       >
                         Tiếp nhận
                       </button>
@@ -1168,9 +1168,9 @@ function OperationsContent() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-blue-100 bg-surface p-6 shadow-xs dark:border-border">
+          <section className="rounded-2xl border border-brand-100 bg-surface p-6 shadow-xs dark:border-border">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
                 <FileText className="h-5 w-5" />
               </div>
               <div>

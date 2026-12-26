@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Info, ScanSearch } from "lucide-react";
+import { CheckCircle2, CircleDashed, ExternalLink, Info, ScanSearch, TriangleAlert } from "lucide-react";
 import type { PriceAdvice, PriceImageScan } from "@/lib/api/user-flows";
 
 const vnd = (value: number) => `${value.toLocaleString("vi-VN")}đ`;
@@ -18,6 +18,61 @@ const SCAN_CONFIDENCE: Record<PriceImageScan["confidence"], string> = {
   low: "ảnh chưa rõ, chỉ để tham khảo",
 };
 
+type Steps = NonNullable<PriceAdvice["steps"]>;
+
+const STEP_TEXT = {
+  scan: {
+    done: "Đã quét ảnh, xem tình trạng thật của món đồ",
+    skipped: "Bỏ qua – chưa có ảnh",
+    failed: "Chưa quét được ảnh lúc này",
+    mismatch: "Ảnh không khớp tiêu đề nên không dùng để định giá",
+  },
+  market: {
+    done: "Đã tra giá thị trường qua Google Search",
+    estimate: "Giá thị trường do AI Gemini ước tính",
+    skipped: "Không tra giá bên ngoài",
+    failed: "Chưa tra được giá thị trường lúc này",
+  },
+} as const;
+
+/**
+ * The order the AI worked in for a new listing: (1) scan the photo, (2) market price,
+ * (3) blend with listings on SinhVienMarket – so the seller sees the photo came first.
+ */
+export function PriceStepsTrace({ steps, comparables }: { steps: Steps; comparables: number }) {
+  const rows: Array<{ key: string; title: string; text: string; ok: boolean | null }> = [
+    { key: "scan", title: "Quét ảnh", text: STEP_TEXT.scan[steps.scan], ok: steps.scan === "done" ? true : steps.scan === "skipped" ? null : false },
+    { key: "market", title: "Giá thị trường", text: STEP_TEXT.market[steps.market], ok: steps.market === "done" || steps.market === "estimate" ? true : steps.market === "skipped" ? null : false },
+    { key: "blend", title: "Kết hợp dữ liệu sàn", text: comparables > 0 ? `So với ${comparables} món tương tự trên SinhVienMarket` : "Chưa có món tương tự trên sàn", ok: true },
+  ];
+  return (
+    <ol data-testid="price-steps" aria-label="Các bước định giá" className="svm-steps-in grid gap-1.5 text-[11px] leading-4 sm:grid-cols-3">
+      {rows.map((row, index) => (
+        <li
+          key={row.key}
+          data-step={row.key}
+          data-state={row.key === "scan" ? steps.scan : row.key === "market" ? steps.market : "done"}
+          className="flex items-start gap-1.5 rounded-lg bg-surface px-2 py-1.5"
+        >
+          {row.ok === true ? (
+            <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-600" />
+          ) : row.ok === null ? (
+            <CircleDashed className="mt-px h-3.5 w-3.5 shrink-0 text-muted" />
+          ) : (
+            <TriangleAlert className="mt-px h-3.5 w-3.5 shrink-0 text-amber-600" />
+          )}
+          <span>
+            <b className="text-fg">
+              {index + 1}. {row.title}
+            </b>
+            <span className="block text-muted">{row.text}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** What Gemini saw in the seller's photo before any price was given. */
 export function PriceImageScanCard({
   scan,
@@ -33,7 +88,7 @@ export function PriceImageScanCard({
     <div data-testid="price-image-scan" className="rounded-xl border border-primary/20 bg-surface p-3 text-xs leading-5">
       <p className="flex items-center gap-1.5 font-bold text-fg">
         <ScanSearch className="h-4 w-4 text-primary" />
-        AI quét ảnh: {name}
+        Kết quả quét ảnh: {name}
       </p>
       <p className="mt-1 text-muted">
         Tình trạng nhìn thấy: <b className="text-fg">{CONDITION_LABEL[scan.condition]}</b> ({SCAN_CONFIDENCE[scan.confidence]})
@@ -117,8 +172,8 @@ export function PriceSourcesBlock({ advice }: { advice: PriceAdvice }) {
       )}
       {estimate && (
         <p className="text-[11px] leading-5 text-muted">
-          Khóa AI hiện tại chưa được tra Google trực tiếp nên giá thị trường là ước tính của Gemini, đã được giảm tỉ trọng
-          khi kết hợp với dữ liệu trên sàn.
+          Hiện chúng tôi chưa tra được giá trực tiếp trên Google nên giá thị trường là ước tính của Gemini, đã được giảm tỉ
+          trọng khi kết hợp với dữ liệu trên sàn.
         </p>
       )}
       {(advice.notes ?? []).map((note) => (

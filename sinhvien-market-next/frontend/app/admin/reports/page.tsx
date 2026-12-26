@@ -37,12 +37,12 @@ const PAYMENT_METHOD_LABELS: Record<
   cod: {
     label: "💵 COD",
     badgeClass:
-      "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+      "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300",
   },
   banking: {
     label: "🏦 Chuyển khoản",
     badgeClass:
-      "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+      "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300",
   },
   zalopay: {
     label: "⚡ ZaloPay",
@@ -52,7 +52,7 @@ const PAYMENT_METHOD_LABELS: Record<
   momo: {
     label: "💳 MoMo",
     badgeClass:
-      "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
+      "bg-flame-100 text-flame-700 dark:bg-flame-500/20 dark:text-flame-300",
   },
 };
 
@@ -68,17 +68,17 @@ const ORDER_STATUS_LABELS: Record<
   delivered: {
     label: "Đang giao",
     badgeClass:
-      "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+      "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300",
   },
   shipping: {
     label: "Đang vận chuyển",
     badgeClass:
-      "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
+      "bg-flame-100 text-flame-700 dark:bg-flame-500/20 dark:text-flame-300",
   },
   received: {
     label: "Đã nhận hàng",
     badgeClass:
-      "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
+      "bg-flame-100 text-flame-700 dark:bg-flame-500/20 dark:text-flame-300",
   },
   completed: {
     label: "Hoàn thành",
@@ -154,12 +154,12 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-28 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+              className="h-28 animate-pulse rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"
             />
           ))}
         </div>
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
-        <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+        <div className="h-64 animate-pulse rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900" />
+        <div className="h-80 animate-pulse rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900" />
       </div>
     );
   }
@@ -167,9 +167,9 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
               Tổng giá trị giao dịch
             </span>
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -179,31 +179,31 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
           <p className="mt-3 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
             {formatVnd(totalAmount)}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
             Khoảng ngày: {formatDateVi(fromDate)} – {formatDateVi(toDate)}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
               Tổng số đơn phát sinh
             </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
               <ShoppingBag className="h-5 w-5" />
             </span>
           </div>
-          <p className="mt-3 text-2xl font-extrabold text-slate-900 dark:text-white">
+          <p className="mt-3 text-2xl font-extrabold text-stone-900 dark:text-white">
             {totalCount.toLocaleString("vi-VN")} đơn
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
             Bao gồm giao dịch mua bán trực tiếp & đấu giá
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            <span className="text-xs font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
               Giá trị trung bình / đơn
             </span>
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
@@ -213,35 +213,35 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
           <p className="mt-3 text-2xl font-extrabold text-amber-600 dark:text-amber-400">
             {formatVnd(avgAmount)}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
             Trung bình trên {totalCount} đơn hàng trong kỳ
           </p>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-              <BarChart3 className="h-5 w-5 text-blue-500" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-stone-900 dark:text-white">
+              <BarChart3 className="h-5 w-5 text-brand-500" />
               Biểu đồ doanh số theo ngày
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-stone-500 dark:text-stone-400">
               Thống kê giá trị giao dịch phát sinh theo từng ngày trong khoảng đã chọn
             </p>
           </div>
-          <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600 dark:bg-blue-500/15 dark:text-blue-300">
+          <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
             {byDay.length} ngày có phát sinh
           </span>
         </div>
 
         {byDay.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 py-12 text-center dark:border-slate-800">
-            <BarChart3 className="mb-2 h-8 w-8 text-slate-400" />
-            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-200 py-12 text-center dark:border-stone-800">
+            <BarChart3 className="mb-2 h-8 w-8 text-stone-400" />
+            <p className="text-sm font-semibold text-stone-700 dark:text-stone-300">
               Không có dữ liệu biểu đồ trong khoảng thời gian này
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
               Hãy thử mở rộng khoảng lọc &ldquo;Từ ngày – Đến ngày&rdquo; ở phía trên.
             </p>
           </div>
@@ -255,18 +255,18 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
               return (
                 <div
                   key={item.day}
-                  className="group flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/60 p-3 transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-800/80 dark:bg-slate-800/40 dark:hover:border-blue-500/40"
+                  className="group flex flex-col items-center rounded-xl border border-stone-100 bg-stone-50/60 p-3 transition hover:border-brand-300 hover:bg-brand-50/40 dark:border-stone-800/80 dark:bg-stone-800/40 dark:hover:border-brand-500/40"
                 >
-                  <span className="mb-2 text-xs font-bold text-blue-600 dark:text-blue-400">
+                  <span className="mb-2 text-xs font-bold text-brand-600 dark:text-brand-400">
                     {formatVnd(item.amount)}
                   </span>
-                  <div className="flex h-36 w-full items-end justify-center rounded-lg bg-slate-200/50 px-4 py-2 dark:bg-slate-900/60">
+                  <div className="flex h-36 w-full items-end justify-center rounded-lg bg-stone-200/50 px-4 py-2 dark:bg-stone-900/60">
                     <div
                       style={{ height: `${heightPct}%` }}
-                      className="w-full max-w-[44px] rounded-t-lg bg-linear-to-t from-blue-600 to-blue-400 shadow-sm transition-all duration-300 group-hover:from-blue-500 group-hover:to-cyan-400"
+                      className="w-full max-w-[44px] rounded-t-lg bg-linear-to-t from-brand-600 to-brand-400 shadow-sm transition-all duration-300 group-hover:from-brand-500 group-hover:to-cyan-400"
                     />
                   </div>
-                  <span className="mt-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="mt-2.5 text-xs font-semibold text-stone-700 dark:text-stone-300">
                     {formatDateVi(item.day)}
                   </span>
                 </div>
@@ -276,19 +276,19 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4 dark:border-slate-800">
+      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 p-4 dark:border-stone-800">
           <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-stone-900 dark:text-white">
               Danh sách giao dịch chi tiết ({filteredTransactions.length})
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-stone-500 dark:text-stone-400">
               Tra cứu thông tin người mua, người bán, phương thức thanh toán và trạng thái đơn
             </p>
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               type="text"
               value={searchQuery}
@@ -301,18 +301,18 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
 
         {filteredTransactions.length === 0 ? (
           <div className="p-12 text-center">
-            <ShoppingBag className="mx-auto mb-2 h-9 w-9 text-slate-400" />
-            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <ShoppingBag className="mx-auto mb-2 h-9 w-9 text-stone-400" />
+            <p className="text-sm font-semibold text-stone-700 dark:text-stone-300">
               Không tìm thấy giao dịch nào phù hợp
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
               Thử thay đổi từ khóa tìm kiếm hoặc điều chỉnh bộ lọc ngày.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-bold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
+              <thead className="border-b border-stone-200 bg-stone-50/80 text-xs font-bold tracking-wider text-stone-500 uppercase dark:border-stone-800 dark:bg-stone-800/50 dark:text-stone-400">
                 <tr>
                   <th className="px-4 py-3.5">Mã GD</th>
                   <th className="px-4 py-3.5">Sản phẩm</th>
@@ -324,30 +324,30 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
                   <th className="px-4 py-3.5">Thời gian</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                 {filteredTransactions.map((tx) => {
                   const payInfo = PAYMENT_METHOD_LABELS[tx.paymentMethod];
                   const statusInfo = ORDER_STATUS_LABELS[tx.orderStatus];
                   return (
                     <tr
                       key={tx.id}
-                      className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                      className="transition hover:bg-stone-50/80 dark:hover:bg-stone-800/40"
                     >
-                      <td className="px-4 py-3.5 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-3.5 font-mono text-xs font-bold text-stone-500 dark:text-stone-400">
                         #{tx.id}
                       </td>
                       <td className="max-w-xs px-4 py-3.5">
-                        <p className="line-clamp-1 font-semibold text-slate-900 dark:text-white">
+                        <p className="line-clamp-1 font-semibold text-stone-900 dark:text-white">
                           {tx.productTitle}
                         </p>
-                        <span className="mt-0.5 inline-block text-xs text-slate-500 dark:text-slate-400">
+                        <span className="mt-0.5 inline-block text-xs text-stone-500 dark:text-stone-400">
                           {tx.type === "auction" ? "⚡ Đấu giá" : "💰 Mua bán"} • SP #{tx.productId}
                         </span>
                       </td>
                       <td className="px-4 py-3.5">
                         <Link
                           href={`/admin/users/detail?id=${tx.buyerId}`}
-                          className="inline-flex items-center gap-1 font-medium text-slate-800 hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400"
+                          className="inline-flex items-center gap-1 font-medium text-stone-800 hover:text-brand-600 dark:text-stone-200 dark:hover:text-brand-400"
                         >
                           {tx.buyerName}
                           <ExternalLink className="h-3 w-3 opacity-60" />
@@ -356,7 +356,7 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
                       <td className="px-4 py-3.5">
                         <Link
                           href={`/admin/users/detail?id=${tx.sellerId}`}
-                          className="inline-flex items-center gap-1 font-medium text-slate-800 hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400"
+                          className="inline-flex items-center gap-1 font-medium text-stone-800 hover:text-brand-600 dark:text-stone-200 dark:hover:text-brand-400"
                         >
                           {tx.sellerName}
                           <ExternalLink className="h-3 w-3 opacity-60" />
@@ -385,7 +385,7 @@ function ReportsContent({ fromDate, toDate }: ReportsContentProps) {
                           {statusInfo.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-xs whitespace-nowrap text-slate-500 dark:text-slate-400">
+                      <td className="px-4 py-3.5 text-xs whitespace-nowrap text-stone-500 dark:text-stone-400">
                         {formatDateTimeVi(tx.createdAt)}
                       </td>
                     </tr>
@@ -428,7 +428,7 @@ function ReportsPageInner() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs dark:border-stone-800 dark:bg-stone-900">
         <form
           onSubmit={handleApplyFilter}
           className="flex flex-wrap items-end justify-between gap-4"
@@ -436,7 +436,7 @@ function ReportsPageInner() {
           <div className="flex flex-wrap items-end gap-3">
             <div>
               <label htmlFor="report-from" className={adminLabelClass}>
-                <Calendar className="mr-1 inline h-3.5 w-3.5 text-blue-500" />
+                <Calendar className="mr-1 inline h-3.5 w-3.5 text-brand-500" />
                 Từ ngày
               </label>
               <input
@@ -450,7 +450,7 @@ function ReportsPageInner() {
 
             <div>
               <label htmlFor="report-to" className={adminLabelClass}>
-                <Calendar className="mr-1 inline h-3.5 w-3.5 text-blue-500" />
+                <Calendar className="mr-1 inline h-3.5 w-3.5 text-brand-500" />
                 Đến ngày
               </label>
               <input
@@ -464,7 +464,7 @@ function ReportsPageInner() {
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-500"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-500"
             >
               <Filter className="h-4 w-4" />
               Lọc báo cáo
@@ -473,7 +473,7 @@ function ReportsPageInner() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
             >
               <RotateCcw className="h-4 w-4" />
               Mặc định

@@ -48,6 +48,7 @@ import type {
 } from "@/lib/types/admin";
 import { cn } from "@/lib/cn";
 import { formatDateVi, formatVnd } from "@/lib/validation/admin";
+import { ResidentBadge } from "@/components/ui/ResidenceBadge";
 
 const CONDITION_MAP: Record<string, { label: string; badgeClass: string }> = {
   new: {
@@ -58,7 +59,7 @@ const CONDITION_MAP: Record<string, { label: string; badgeClass: string }> = {
   like_new: {
     label: "🔵 Như mới (90%+)",
     badgeClass:
-      "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+      "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300",
   },
   used: {
     label: "🟡 Đã qua sử dụng",
@@ -79,6 +80,8 @@ type CardProduct = Pick<
   | "sellerId"
   | "sellerName"
   | "sellerVerified"
+  | "sellerResident"
+  | "sellerBuilding"
   | "imageUrl"
 > & { createdAt: string | null };
 
@@ -95,7 +98,7 @@ function ProductCard({
   return (
     <div
       data-testid={`product-card-${p.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+      className="svm-lift group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface"
     >
       <Link
         href={`/products/${p.id}`}
@@ -126,7 +129,7 @@ function ProductCard({
               🔄 Trao đổi
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-[10px] font-black tracking-wider text-white uppercase shadow-md">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-2.5 py-1 text-[10px] font-black tracking-wider text-white uppercase shadow-md">
               💰 Mua bán
             </span>
           )}
@@ -144,6 +147,15 @@ function ProductCard({
             </span>
           </div>
         )}
+
+        {/* Seller lives in the dormitory or not: visible before opening the listing. */}
+        <div className="absolute bottom-2.5 left-2.5">
+          <ResidentBadge
+            resident={p.sellerResident}
+            building={p.sellerBuilding}
+            className="shadow-sm"
+          />
+        </div>
       </Link>
 
       <div className="flex flex-1 flex-col p-4">
@@ -708,7 +720,7 @@ function ProductsCatalogInner() {
                         name="condition"
                         checked={conditionFilter === opt.value}
                         onChange={() => setConditionFilter(opt.value)}
-                        className="h-4 w-4 accent-blue-600"
+                        className="h-4 w-4 accent-brand-600"
                       />
                       <span>{opt.label}</span>
                     </label>
@@ -753,7 +765,7 @@ function ProductsCatalogInner() {
                         type="checkbox"
                         checked={nearMe}
                         onChange={(e) => setNearMe(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 accent-blue-600"
+                        className="mt-0.5 h-4 w-4 accent-brand-600"
                         data-testid="filter-near-me"
                       />
                       <span>
@@ -769,7 +781,7 @@ function ProductsCatalogInner() {
                       type="checkbox"
                       checked={flexible}
                       onChange={(e) => setFlexible(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-blue-600"
+                      className="mt-0.5 h-4 w-4 accent-brand-600"
                       data-testid="filter-flexible"
                     />
                     <span>
@@ -958,14 +970,14 @@ function ProductsCatalogInner() {
               </p>
             </div>
           ) : smartActive ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="smart-results">
+            <div className="svm-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="smart-results">
               {smartResults.map((r) => (
                 <ProductCard key={r.id} p={r} reasons={r.matchedConditions} warnings={r.unmatchedConditions} />
               ))}
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="product-list">
+              <div className="svm-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" data-testid="product-list">
                 {products.map((p) => (
                   <ProductCard key={p.id} p={p} />
                 ))}

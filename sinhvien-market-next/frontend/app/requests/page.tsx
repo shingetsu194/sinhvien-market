@@ -117,7 +117,7 @@ function RequestsContent() {
                     <span
                       className={cn(
                         "rounded-full px-2.5 py-0.5 text-xs font-bold",
-                        open ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-slate-500/15 text-slate-600 dark:text-slate-300",
+                        open ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-stone-500/15 text-stone-600 dark:text-stone-300",
                       )}
                     >
                       {open ? "Đang mở" : expired ? "Đã hết hạn" : "Đã đóng"}

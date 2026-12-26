@@ -213,7 +213,7 @@ function TransactionPaymentContent() {
                           unoptimized
                           className="mx-auto aspect-square w-full max-w-[220px] object-contain"
                         />
-                        <p className="mt-2 text-xs text-slate-600">
+                        <p className="mt-2 text-xs text-stone-600">
                           Quét mã bằng ứng dụng ngân hàng
                         </p>
                       </div>

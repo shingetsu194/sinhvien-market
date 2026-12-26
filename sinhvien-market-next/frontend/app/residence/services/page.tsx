@@ -43,11 +43,11 @@ const REPAIR_CATEGORY_VI: Record<string, string> = {
 const PRIORITY_META: Record<string, { label: string; cls: string }> = {
   low: {
     label: "Ưu tiên Thấp",
-    cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300",
+    cls: "bg-stone-500/15 text-stone-600 dark:text-stone-300",
   },
   normal: {
     label: "Bình thường",
-    cls: "bg-blue-500/15 text-blue-600 dark:text-blue-300",
+    cls: "bg-brand-500/15 text-brand-600 dark:text-brand-300",
   },
   high: {
     label: "Ưu tiên Cao",
@@ -69,7 +69,7 @@ const STATUS_META: Record<
   },
   assigned: {
     label: "Đã phân công KTV",
-    cls: "bg-blue-500/15 text-blue-600 dark:text-blue-300",
+    cls: "bg-brand-500/15 text-brand-600 dark:text-brand-300",
   },
   in_progress: {
     label: "Đang xử lý",
@@ -81,7 +81,7 @@ const STATUS_META: Record<
   },
   closed: {
     label: "Đã đóng phiếu",
-    cls: "bg-slate-500/15 text-slate-600 dark:text-slate-300",
+    cls: "bg-stone-500/15 text-stone-600 dark:text-stone-300",
   },
 };
 
@@ -256,7 +256,7 @@ function ServicesContent() {
             <section className="rounded-3xl border border-border bg-surface p-5 shadow-xs sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 text-blue-500">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 text-brand-500">
                     <Wrench className="h-5 w-5" />
                   </div>
                   <div>
@@ -270,7 +270,7 @@ function ServicesContent() {
                 </div>
                 <Link
                   href="/residence/assistant"
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-blue-500/10 px-3 py-1.5 text-xs font-bold text-blue-600 dark:text-blue-300"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-brand-500/10 px-3 py-1.5 text-xs font-bold text-brand-600 dark:text-brand-300"
                 >
                   <MessageSquareMore className="h-3.5 w-3.5" />
                   Hỏi Nội quy
@@ -424,7 +424,7 @@ function ServicesContent() {
                           {pMeta.label}
                         </span>
                         {item.roomNumber && (
-                          <span className="rounded-lg bg-blue-500/10 px-2 py-0.5 text-[11px] font-bold text-blue-500">
+                          <span className="rounded-lg bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-500">
                             Phòng {item.roomNumber}
                           </span>
                         )}
@@ -448,7 +448,7 @@ function ServicesContent() {
 
                     <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted">
                       <span className="inline-flex items-center gap-1">
-                        <UserCheck className="h-3.5 w-3.5 text-blue-500" />
+                        <UserCheck className="h-3.5 w-3.5 text-brand-500" />
                         {item.assignedName
                           ? `Phụ trách: ${item.assignedName}`
                           : "Đang chờ phân công KTV"}
@@ -456,8 +456,8 @@ function ServicesContent() {
                     </div>
 
                     {item.aiCategory && (
-                      <div className="mt-3 rounded-xl border border-blue-500/20 bg-blue-500/5 p-3 text-xs">
-                        <div className="flex items-center gap-1.5 font-extrabold text-blue-600 dark:text-blue-300">
+                      <div className="mt-3 rounded-xl border border-brand-500/20 bg-brand-500/5 p-3 text-xs">
+                        <div className="flex items-center gap-1.5 font-extrabold text-brand-600 dark:text-brand-300">
                           <Sparkles className="h-3.5 w-3.5" />
                           Phân loại tự động: {REPAIR_CATEGORY_VI[item.aiCategory] ?? item.aiCategory} · Gợi ý:{" "}
                           {PRIORITY_META[item.aiRecommendedPriority ?? ""]?.label ?? item.aiRecommendedPriority} (

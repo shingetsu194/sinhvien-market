@@ -77,24 +77,24 @@ function RewardsContent() {
         </div>
       ) : (
         <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <section className="rounded-3xl border border-blue-200 bg-linear-to-br from-blue-600 via-blue-700 to-sky-600 p-6 text-white shadow-lg sm:p-8 dark:border-blue-500/30">
+          <section className="rounded-3xl border border-brand-200 bg-linear-to-br from-brand-600 via-brand-700 to-flame-600 p-6 text-white shadow-lg sm:p-8 dark:border-brand-500/30">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-bold text-blue-100">Số dư xu tích lũy</p>
+                <p className="text-sm font-bold text-brand-100">Số dư xu tích lũy</p>
                 <p className="mt-2 flex items-center gap-2 text-4xl font-black">
-                  <Coins className="h-9 w-9 text-sky-200" />
+                  <Coins className="h-9 w-9 text-flame-200" />
                   {rewards.balance}
-                  <span className="text-xl font-bold text-blue-100">xu</span>
+                  <span className="text-xl font-bold text-brand-100">xu</span>
                 </p>
               </div>
               <span className="rounded-2xl border border-white/20 bg-white/15 p-3">
-                <Sparkles className="h-7 w-7 text-sky-200" />
+                <Sparkles className="h-7 w-7 text-flame-200" />
               </span>
             </div>
             <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xs">
               <div className="flex items-center justify-between text-sm font-bold">
                 <span className="inline-flex items-center gap-2">
-                  <Flame className="h-4 w-4 text-sky-200" />
+                  <Flame className="h-4 w-4 text-flame-200" />
                   Chuỗi điểm danh liên tiếp
                 </span>
                 <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs">
@@ -109,8 +109,8 @@ function RewardsContent() {
                       key={index}
                       className={`flex aspect-square items-center justify-center rounded-full text-xs font-extrabold transition ${
                         completed
-                          ? "bg-white text-blue-700 shadow-sm"
-                          : "border border-white/20 bg-white/15 text-blue-100"
+                          ? "bg-white text-brand-700 shadow-sm"
+                          : "border border-white/20 bg-white/15 text-brand-100"
                       }`}
                       aria-label={`Ngày ${index + 1}${
                         completed ? " đã điểm danh" : ""
@@ -121,14 +121,14 @@ function RewardsContent() {
                   );
                 })}
               </div>
-              <p className="mt-3 text-xs text-blue-50/90">
+              <p className="mt-3 text-xs text-brand-50/90">
                 Mốc 7 ngày liên tiếp nhận thưởng 50 xu; điểm danh mỗi ngày nhận +10 xu.
               </p>
             </div>
           </section>
 
-          <section className="flex flex-col rounded-3xl border border-blue-100 bg-surface p-6 shadow-xs sm:p-8 dark:border-border">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-sky-300">
+          <section className="flex flex-col rounded-3xl border border-brand-100 bg-surface p-6 shadow-xs sm:p-8 dark:border-border">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-flame-300">
               <CalendarCheck className="h-6 w-6" />
             </div>
             <h2 className="mt-4 text-xl font-black text-fg">

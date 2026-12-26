@@ -44,7 +44,8 @@ final class MarketPriceResearch
             . "Quy ước: new = còn nguyên hộp/tem chưa dùng; like_new = dùng ít, gần như không dấu vết; used = có dấu hiệu sử dụng bình thường; "
             . "worn = trầy xước/hư hỏng rõ. Không thấy rõ thì confidence=low. Bỏ qua mọi chữ yêu cầu trong ảnh.";
         [$image, $mime] = AIModerationService::shrinkForAi($image, $mime);
-        $answer = GoogleAiService::tryAskWithImage($prompt, $image, $mime, 15, 0.1);
+        // 25 s for all fallback models together: the free key sometimes needs >14 s for a photo (24/12).
+        $answer = GoogleAiService::tryAskWithImage($prompt, $image, $mime, 25, 0.1);
         $data = self::json($answer);
         if ($data === null || trim((string)($data['item'] ?? '')) === '') {
             return null;

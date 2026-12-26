@@ -7,6 +7,7 @@ use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Giveaway;
 use App\Models\Product;
+use App\Models\ResidentStatus;
 use App\Models\Transaction;
 use App\Models\User;
 use Core\ApiController;
@@ -22,6 +23,8 @@ class MarketplaceApiController extends ApiController
     private Category $categories;
     private Banner $banners;
     private Giveaway $giveaways;
+    /** @var array<int, string> seller id => KTX building, for the rows being rendered */
+    private array $sellerBuildings = [];
 
     public function __construct()
     {
@@ -47,6 +50,7 @@ class MarketplaceApiController extends ApiController
     {
         $featured = $this->products->getActive(6);
         $auctions = $this->products->getActiveAuctions(3);
+        $this->loadSellerBuildings([...$featured, ...$auctions]);
         $activeGiveaways = $this->giveaways->getActive();
         $giveaway = $activeGiveaways[0] ?? null;
 
@@ -201,6 +205,7 @@ class MarketplaceApiController extends ApiController
             $buildingId
         );
 
+        $this->loadSellerBuildings($rows);
         $this->successWithMeta(array_map(
             fn (array $product): array => $this->productDto($product),
             $rows
@@ -233,7 +238,14 @@ class MarketplaceApiController extends ApiController
             $this->notFound('Không tìm thấy sản phẩm.');
         }
 
+        $this->loadSellerBuildings([$product]);
         $this->success($this->productDto($product, true));
+    }
+
+    /** One query for the "Cư dân KTX" badge of every seller on the page. */
+    private function loadSellerBuildings(array $rows): void
+    {
+        $this->sellerBuildings = (new ResidentStatus())->buildingsFor(array_column($rows, 'user_id'));
     }
 
     /** @return array<string, mixed> */
@@ -249,6 +261,9 @@ class MarketplaceApiController extends ApiController
             'sellerId' => (int)($row['user_id'] ?? 0),
             'sellerName' => (string)($row['seller_name'] ?? 'Người dùng ẩn'),
             'sellerVerified' => (bool)($row['seller_verified'] ?? false),
+            // Verified by the bed the dormitory office assigned; building only, never the room.
+            'sellerResident' => isset($this->sellerBuildings[(int)($row['user_id'] ?? 0)]),
+            'sellerBuilding' => $this->sellerBuildings[(int)($row['user_id'] ?? 0)] ?? null,
             'type' => (string)($row['type'] ?? ''),
             'price' => isset($row['price']) ? (int)$row['price'] : null,
             'condition' => (string)($row['condition'] ?? ''),
